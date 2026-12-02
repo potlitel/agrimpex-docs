@@ -60,38 +60,72 @@ function ResultCard({result, query, onNavigate}) {
   );
 }
 
+function formatMessageTime() {
+  return new Date().toLocaleTimeString('es-ES', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 function Message({message, onSuggestion, onNavigate}) {
+  const isAssistant = message.role === 'assistant';
+  const timestamp = useMemo(formatMessageTime, []);
+
   return (
     <div
       className={`ag-assistant-message ag-assistant-message--${message.role}`}>
-      <div className="ag-assistant-message-text">{message.text}</div>
-
-      {message.results?.length > 0 && (
-        <div className="ag-assistant-results">
-          {message.results.map((result) => (
-            <ResultCard
-              key={result.id ?? result.url}
-              result={result}
-              query={message.query}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </div>
+      {isAssistant && (
+        <span className="ag-assistant-message-avatar" aria-hidden="true">
+          <LucideIcon name="Bot" size={14} />
+        </span>
       )}
 
-      {message.suggestions?.length > 0 && (
-        <div className="ag-assistant-chips">
-          {message.suggestions.map((suggestion) => (
-            <button
-              type="button"
-              className="ag-assistant-chip"
-              key={suggestion}
-              onClick={() => onSuggestion(suggestion)}>
-              {suggestion}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="ag-assistant-message-body">
+        <div className="ag-assistant-message-text">{message.text}</div>
+
+        {message.results?.length > 0 && (
+          <div className="ag-assistant-results">
+            {message.results.map((result) => (
+              <ResultCard
+                key={result.id ?? result.url}
+                result={result}
+                query={message.query}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        )}
+
+        {message.suggestions?.length > 0 && (
+          <div className="ag-assistant-suggestions">
+            <span className="ag-assistant-suggestions-title">
+              <LucideIcon name="Sparkles" size={13} />
+              Sugerencias
+            </span>
+            <div className="ag-assistant-chips">
+              {message.suggestions.map((suggestion) => (
+                <button
+                  type="button"
+                  className="ag-assistant-chip"
+                  key={suggestion}
+                  onClick={() => onSuggestion(suggestion)}>
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {!isAssistant && (
+          <span className="ag-assistant-message-meta">
+            <time>{timestamp}</time>
+            <LucideIcon name="CheckCheck" size={13} />
+            <span className="ag-assistant-sr-only">
+              Mensaje enviado y leído
+            </span>
+          </span>
+        )}
+      </div>
     </div>
   );
 }
@@ -518,8 +552,13 @@ export default function DocsAssistant() {
           onAnimationEnd={onPanelAnimationEnd}>
           <header className="ag-assistant-header">
             <div className="ag-assistant-heading">
-              <span className="ag-assistant-eyebrow">Asistente del manual</span>
-              <h2 id="ag-assistant-title">Conversa y busca en el manual</h2>
+              <span className="ag-assistant-heading-icon" aria-hidden="true">
+                <LucideIcon name="Bot" size={18} />
+              </span>
+              <div className="ag-assistant-heading-copy">
+                <span className="ag-assistant-eyebrow">Asistente del manual</span>
+                <h2 id="ag-assistant-title">Conversa y busca en el manual</h2>
+              </div>
             </div>
             <button
               type="button"
@@ -549,6 +588,9 @@ export default function DocsAssistant() {
               <div
                 className="ag-assistant-message ag-assistant-message--typing"
                 role="status">
+                <span className="ag-assistant-message-avatar" aria-hidden="true">
+                  <LucideIcon name="Bot" size={14} />
+                </span>
                 <span
                   className="ag-assistant-typing-bubble"
                   aria-hidden="true">
@@ -569,24 +611,29 @@ export default function DocsAssistant() {
           </div>
 
           <form className="ag-assistant-form" onSubmit={handleSubmit}>
-            <input
-              id="ag-assistant-input"
-              className="ag-assistant-input"
-              type="search"
-              value={query}
-              ref={inputRef}
-              disabled={!index}
-              autoComplete="off"
-              placeholder={
-                preparing
-                  ? 'Preparando búsqueda…'
-                  : index
-                    ? 'Escribe tu consulta o saluda…'
-                    : 'Buscador no disponible'
-              }
-              aria-label="Escribe tu consulta o saludo para el asistente del manual"
-              onChange={(event) => setQuery(event.target.value)}
-            />
+            <div className="ag-assistant-input-wrap">
+              <span className="ag-assistant-input-icon" aria-hidden="true">
+                <LucideIcon name="Search" size={16} />
+              </span>
+              <input
+                id="ag-assistant-input"
+                className="ag-assistant-input"
+                type="search"
+                value={query}
+                ref={inputRef}
+                disabled={!index}
+                autoComplete="off"
+                placeholder={
+                  preparing
+                    ? 'Preparando búsqueda…'
+                    : index
+                      ? 'Escribe tu mensaje aquí…'
+                      : 'Buscador no disponible'
+                }
+                aria-label="Escribe tu consulta o saludo para el asistente del manual"
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
             <button
               type="submit"
               className="ag-assistant-send"
