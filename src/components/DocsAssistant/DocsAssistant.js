@@ -5,9 +5,16 @@ import LucideIcon from '@site/src/components/icons/LucideIcon';
 import {
   DEFAULT_SUGGESTIONS,
   FALLBACK_SUGGESTIONS,
+  MAX_RESULTS,
+  RESULT_WINDOW,
   analyzeMessage,
   buildSocialReply,
+  consumeResults,
+  createConversationState,
   getTechnicalLead,
+  popPreviousTopic,
+  recordSearch,
+  rememberReply,
 } from './conversation.mjs';
 import {createSearchIndex, getSnippet, searchSections} from './search.mjs';
 
@@ -102,6 +109,7 @@ export default function DocsAssistant() {
   const messagesRef = useRef(null);
   const previousFocusRef = useRef(null);
   const greetedRef = useRef(false);
+  const conversationRef = useRef(createConversationState());
   const replyTimerRef = useRef(null);
   const replyPendingRef = useRef(false);
   const nextMessageId = useMemo(getMessageCounter, []);
@@ -233,41 +241,164 @@ export default function DocsAssistant() {
       // Pequeña pausa para que el indicador de escritura sea perceptible.
       const delay = analysis.isSocial ? 500 : 700;
       replyTimerRef.current = window.setTimeout(() => {
-        let answer;
+        const state = conversationRef.current;
 
-        if (analysis.isSocial) {
+        const buildSearchAnswer = (searchQuery, lead = '') => {
+          const results = searchSections(index, searchQuery, MAX_RESULTS);
+          const shown = recordSearch(state, searchQuery, results);
+
+          if (shown.length === 0) {
+            return {
+              id: nextMessageId(),
+              role: 'assistant',
+              text: `${lead}No lo encontré en el manual. Prueba con otra palabra o elige una de estas consultas:`,
+              tone: 'fallback',
+              suggestions: FALLBACK_SUGGESTIONS,
+            };
+          }
+
+          return {
+            id: nextMessageId(),
+            role: 'assistant',
+            text: `${lead}${
+              shown.length === 1
+                ? 'Encontré esta sección del manual:'
+                : 'Encontré estas secciones del manual:'
+            }`,
+            query: searchQuery,
+            results: shown,
+            suggestions:
+              results.length > shown.length ? ['Dame más resultados'] : [],
+          };
+        };
+
+        const buildWindowAnswer = (results, lead = '') => ({
+          id: nextMessageId(),
+          role: 'assistant',
+          text: `${lead}${
+            results.length === 1
+              ? 'Aquí tienes otra sección del manual:'
+              : 'Aquí tienes más secciones del manual:'
+          }`,
+          query: state.lastQuery,
+          results,
+          suggestions:
+            state.resultCursor < state.lastResults.length
+              ? ['Dame más resultados']
+              : [],
+        });
+
+        const buildNoContextAnswer = () => {
           const reply = buildSocialReply(analysis);
-          answer = {
+          return {
             id: nextMessageId(),
             role: 'assistant',
             text: reply.text,
             suggestions: reply.suggestions,
           };
-        } else {
-          const searchQuery = analysis.remainder || trimmed;
-          const results = searchSections(index, searchQuery, 3);
-          const lead = getTechnicalLead(analysis);
-          answer =
-            results.length > 0
+        };
+
+        let answer;
+
+        if (analysis.category === 'control') {
+          if (analysis.intent === 'more-results') {
+            if (!state.lastQuery) {
+              answer = buildNoContextAnswer();
+            } else {
+              const next = consumeResults(state, RESULT_WINDOW);
+              answer =
+                next.length > 0
+                  ? buildWindowAnswer(next)
+                  : {
+                      id: nextMessageId(),
+                      role: 'assistant',
+                      text: `No hay más resultados para «${state.lastQuery}». Prueba a reformular la consulta o cambiar alguna palabra.`,
+                      tone: 'fallback',
+                      suggestions: FALLBACK_SUGGESTIONS,
+                    };
+            }
+          } else if (analysis.intent === 'other-option') {
+            if (!state.lastQuery) {
+              answer = buildNoContextAnswer();
+            } else {
+              const next = consumeResults(state, 1);
+              answer =
+                next.length > 0
+                  ? buildWindowAnswer(next)
+                  : {
+                      id: nextMessageId(),
+                      role: 'assistant',
+                      text: `No tengo otra opción para «${state.lastQuery}». Prueba a reformular la consulta.`,
+                      tone: 'fallback',
+                      suggestions: FALLBACK_SUGGESTIONS,
+                    };
+            }
+          } else if (analysis.intent === 'repeat') {
+            answer = state.lastReply
+              ? {...state.lastReply, id: nextMessageId()}
+              : buildNoContextAnswer();
+          } else if (analysis.intent === 'reformulate') {
+            answer = state.lastQuery
               ? {
                   id: nextMessageId(),
                   role: 'assistant',
-                  text: `${lead}${
-                    results.length === 1
-                      ? 'Encontré esta sección del manual:'
-                      : 'Encontré estas secciones del manual:'
-                  }`,
-                  query: searchQuery,
-                  results,
+                  text: `Entendido. La última búsqueda fue sobre «${state.lastQuery}». ¿Quieres que la reformule o me das otra palabra clave?`,
+                  suggestions: ['Dame más resultados'],
                 }
-              : {
-                  id: nextMessageId(),
-                  role: 'assistant',
-                  text: `${lead}No lo encontré en el manual. Prueba con otra palabra o elige una de estas consultas:`,
-                  tone: 'fallback',
-                  suggestions: FALLBACK_SUGGESTIONS,
-                };
+              : buildNoContextAnswer();
+          } else if (analysis.intent === 'correct') {
+            answer = analysis.correction
+              ? buildSearchAnswer(analysis.correction)
+              : buildNoContextAnswer();
+          } else if (analysis.intent === 'previous-topic') {
+            const previous = popPreviousTopic(state);
+            answer = previous
+              ? buildSearchAnswer(previous)
+              : buildNoContextAnswer();
+          } else {
+            answer = buildNoContextAnswer();
+          }
+        } else if (analysis.isSocial) {
+          const lead = getTechnicalLead(analysis);
+
+          if (analysis.intent === 'comprehension' && state.lastQuery) {
+            answer = {
+              id: nextMessageId(),
+              role: 'assistant',
+              text: `${lead}Sí, te sigo. Estamos hablando de «${state.lastQuery}». ¿Quieres que busque algo más sobre ese tema o prefieres otra consulta?`,
+              suggestions: ['Dame más resultados'],
+            };
+          } else if (analysis.intent === 'availability' && state.lastQuery) {
+            answer = {
+              id: nextMessageId(),
+              role: 'assistant',
+              text: `${lead}Sí, estoy aquí y sigo la conversación sobre «${state.lastQuery}». Dime qué más quieres consultar.`,
+              suggestions: ['Dame más resultados'],
+            };
+          } else {
+            const reply = buildSocialReply(analysis);
+            answer = {
+              id: nextMessageId(),
+              role: 'assistant',
+              text: reply.text,
+              suggestions: reply.suggestions,
+            };
+          }
+        } else {
+          answer = buildSearchAnswer(
+            analysis.remainder || trimmed,
+            getTechnicalLead(analysis),
+          );
         }
+
+        rememberReply(state, {
+          role: 'assistant',
+          text: answer.text,
+          suggestions: answer.suggestions ?? [],
+          query: answer.query ?? '',
+          results: answer.results ?? [],
+          tone: answer.tone,
+        });
 
         setMessages((current) => [...current, answer]);
         setThinking(false);

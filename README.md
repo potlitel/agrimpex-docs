@@ -296,40 +296,79 @@ sitio web como en la app de escritorio.
 - Al enviar un mensaje, aparece un indicador animado de escritura mientras el
   asistente prepara la respuesta.
 - El asistente muestra hasta tres secciones relevantes; usa **Ver en el manual**
-  para abrir la página y el ancla correspondientes.
+  para abrir la página y el ancla correspondientes. Si hay más coincidencias,
+  ofrece el chip **Dame más resultados**.
 - Los chips de sugerencias permiten empezar con consultas frecuentes. Si no hay
   resultados, propone alternativas.
-- También responde saludos, agradecimientos, despedidas y preguntas sobre su
-  funcionamiento. Si combinas un saludo con una consulta («Hola, ¿cómo creo un
-  usuario?»), primero te saluda y después busca la parte técnica.
+- También responde saludos, agradecimientos, despedidas, disculpas, elogios,
+  quejas, empatía, identidad y preguntas sobre su funcionamiento. Si combinas un
+  saludo o un lead social con una consulta («Hola, ¿cómo creo un usuario?»),
+  primero te saluda y después busca la parte técnica.
+- Si eres nuevo, escribe «Soy nuevo, ¿por dónde empiezo?» o «Dame un tour» y
+  propone un recorrido inicial con consultas sugeridas, sin lanzar búsquedas
+  arbitrarias.
 - Si preguntas por algo externo (clima, noticias, hora, recetas, etc.), te indica
   que solo puede consultar el manual y te ofrece alternativas.
 
-### 💬 Conversación y formalidades
+### 🧭 Control conversacional
+
+El asistente recuerda la última consulta durante la sesión (sin persistirla) y
+entiende seguimientos:
+
+- **Dame más resultados** y **Otra opción** muestran resultados adicionales de la
+  misma consulta, sin repetir la búsqueda.
+- **Repítelo** repite la última respuesta.
+- **No entendí** o **Reformúlalo** pide precisar qué parte no quedó clara y
+  ofrece reformular la búsqueda.
+- **No era eso, me refería a contenedores** usa la corrección como nueva
+  búsqueda.
+- **Volvamos a lo anterior** recupera el tema anterior.
+- **¿Me sigues?** confirma la conversación y menciona el tema consultado.
+- Si pides un seguimiento sin una búsqueda previa, el asistente pide una consulta
+  en lugar de buscar palabras sueltas.
+
+El estado mínimo (`lastQuery`, `lastResults`, `resultCursor`, `lastReply` y
+`topicStack`) vive en memoria en `DocsAssistant`; se reinicia al recargar la
+página y nunca se envía ni se guarda fuera de la sesión.
+
+### 💬 Catálogo de intenciones
 
 La capa conversacional está en
-`src/components/DocsAssistant/conversation.mjs`. Reconoce saludos, cómo estás,
-identidad, capacidades, agradecimientos, despedidas, disculpas, afirmaciones,
-solicitudes de atención humana, quejas y small talk. Los mensajes puramente
-sociales no consultan el índice; los mixtos conservan el saludo y buscan la
-consulta técnica.
-
-Para añadir una fórmula nueva, agrega un objeto a `CONVERSATION_INTENTS` con sus
-patrones normalizados (minúsculas, sin tildes y separados por palabras) y sus
-respuestas:
+`src/components/DocsAssistant/conversation.mjs`. El catálogo es declarativo:
+cada intención declara `id`, `category`, `priority`, un objeto `match` y sus
+`responses`. El resolver evalúa de mayor a menor prioridad y se detiene en la
+primera coincidencia.
 
 ```js
 {
   id: 'bienvenida',
-  patterns: [['bienvenido'], ['bienvenida']],
+  category: 'courtesy',
+  priority: 55,
+  match: {
+    exact: [['bienvenido'], ['bienvenida']],
+    startsWith: [['bienvenido', 'al', 'manual']],
+    contains: [['te', 'damos', 'la', 'bienvenida']],
+    regex: [/^bienvenid[oa]\b/],
+  },
   responses: ['¡Bienvenido! ¿Qué necesitas consultar?'],
   suggestions: DEFAULT_SUGGESTIONS,
 }
 ```
 
-Los saludos nuevos se añaden a `CONVERSATION_GREETINGS` con `tokens` y
-`display`. Los temas externos se declaran en `OUT_OF_SCOPE_TOPICS` con frases
-completas para no bloquear consultas del dominio como «estado del contenedor»:
+- `match.exact` exige que el mensaje completo coincida.
+- `match.startsWith` y `match.contains` comparan secuencias de palabras.
+- `match.regex` se evalúa contra el texto normalizado (minúsculas y sin tildes).
+- Los leads sociales («genial», «ok», «perfecto»…) se retiran del inicio para no
+  ocultar la intención o la consulta que viene detrás.
+- Las categorías disponibles son `control`, `onboarding`, `availability`,
+  `comprehension`, `meta`, `courtesy`, `praise`, `complaint`, `empathy`,
+  `identity`, `capabilities`, `smalltalk` y `scope`.
+
+Para añadir una fórmula nueva basta con agregar un objeto a
+`CONVERSATION_INTENTS`; no hay que tocar el resolver. Los saludos nuevos se
+añaden a `CONVERSATION_GREETINGS` con `tokens` y `display`. Los temas externos se
+declaran en `OUT_OF_SCOPE_TOPICS` con frases completas para no bloquear consultas
+del dominio como «estado del contenedor», «fecha de hoy» o «Presidente»:
 
 ```js
 {
@@ -340,7 +379,24 @@ completas para no bloquear consultas del dominio como «estado del contenedor»:
 ```
 
 Después vuelve a compilar con `npm run build` (o `npm run desktop:build`) y
-verifica la conversación con `npm run start:web`.
+verifica la conversación con `npm run start:web`. También puedes ejecutar
+`node scripts/check-assistant-conversation.mjs` para validar clasificación,
+alcance y estado sin abrir el navegador.
+
+### 🔒 Alcance y privacidad
+
+- El asistente solo consulta el contenido del manual incluido en el build. No
+  accede a internet, al sistema real de Agrimpex ni a datos del usuario.
+- Las preguntas sobre clima, noticias, hora, deportes, recetas, salud,
+  traducciones o cálculos explican que están fuera de alcance y no muestran
+  tarjetas. Las consultas del dominio como «estado del contenedor», «fecha de
+  hoy» o «Presidente» siguen buscando en el manual.
+- Las respuestas sobre origen, actualización, privacidad y atención humana son
+  contenido estático del catálogo. La privacidad es explícita: las consultas no
+  se envían a servicios externos y la conversación no se guarda fuera de la
+  sesión.
+- El estado conversacional vive en memoria y se reinicia al recargar la página;
+  no se escribe en `localStorage` ni en un backend.
 
 ### 🔤 Ampliar stopwords y sinónimos
 
