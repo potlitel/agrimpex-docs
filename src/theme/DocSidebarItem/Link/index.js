@@ -6,28 +6,6 @@ import isInternalUrl from '@docusaurus/isInternalUrl';
 import IconExternalLink from '@theme/Icon/ExternalLink';
 import LucideIcon from '@site/src/components/icons/LucideIcon';
 
-const DOC_ICON_RULES = [
-  [/^autenticacion\/(login|recuperar-clave|nueva-clave)/, 'KeyRound'],
-  [/^autenticacion/, 'LogIn'],
-  [/usuarios|grupos/, 'Users'],
-  [/^administracion/, 'ClipboardList'],
-  [/contenedores|inbonds|entregas|importacion|fletes|desaduanes/, 'Package'],
-  [/^logistica/, 'Truck'],
-  [/^nomenclaturas/, 'Box'],
-  [/^seguridad/, 'Shield'],
-  [/^reportes/, 'BarChart3'],
-  [/^calidad/, 'ClipboardCheck'],
-  [/^configuracion/, 'Settings2'],
-  [/^perfil/, 'UserRound'],
-  [/^intro|^core/, 'BookOpen'],
-];
-
-function getDocIcon(item) {
-  const key = item.docId ?? item.href ?? '';
-  const rule = DOC_ICON_RULES.find(([pattern]) => pattern.test(key));
-  return rule ? rule[1] : 'FileText';
-}
-
 export default function DocSidebarItemLink({
   item,
   onItemClick,
@@ -68,7 +46,7 @@ export default function DocSidebarItemLink({
         {...props}>
         {showIcon && (
           <span className="ag-sidebar-link-icon" aria-hidden="true">
-            <LucideIcon name={getDocIcon(item)} size={15} />
+            <LucideIcon name="Minus" size={14} />
           </span>
         )}
         <span className="ag-sidebar-link-label">{label}</span>
