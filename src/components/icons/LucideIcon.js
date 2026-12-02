@@ -104,6 +104,21 @@ const ICON_PATHS = {
       <path d="m12 5 7 7-7 7" />
     </>
   ),
+  MessageCircle: (
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+  ),
+  Send: (
+    <>
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
+    </>
+  ),
+  X: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
 };
 
 export default function LucideIcon({name, size = 18, className, ...props}) {

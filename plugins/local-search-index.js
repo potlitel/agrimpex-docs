@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {buildSections} from './search-chunking.mjs';
 
 const CATEGORY_BY_PREFIX = {
   autenticacion: 'Autenticación',
@@ -70,27 +71,33 @@ export default function localSearchIndex(context) {
   return {
     name: 'local-search-index',
     allContentLoaded({allContent, actions}) {
-      const entries = collectDocs(allContent)
-        .filter((doc) => !doc.unlisted && !doc.draft)
-        .map((doc) => {
-          const sourcePath = doc.source?.startsWith('@site/')
-            ? path.join(context.siteDir, doc.source.slice('@site/'.length))
-            : doc.source;
-          const content =
-            sourcePath && fs.existsSync(sourcePath)
-              ? fs.readFileSync(sourcePath, 'utf8')
-              : (doc.description ?? '');
-          const headings = getHeadings(content);
-          return {
-            title: doc.title,
-            category: getCategory(doc),
-            permalink: doc.permalink,
-            headings,
-            text: getText(content, headings),
-          };
-        });
+      const entries = [];
+      const sections = [];
 
-      actions.setGlobalData({entries});
+      for (const doc of collectDocs(allContent).filter(
+        (candidate) => !candidate.unlisted && !candidate.draft,
+      )) {
+        const sourcePath = doc.source?.startsWith('@site/')
+          ? path.join(context.siteDir, doc.source.slice('@site/'.length))
+          : doc.source;
+        const content =
+          sourcePath && fs.existsSync(sourcePath)
+            ? fs.readFileSync(sourcePath, 'utf8')
+            : (doc.description ?? '');
+        const headings = getHeadings(content);
+        const category = getCategory(doc);
+
+        entries.push({
+          title: doc.title,
+          category,
+          permalink: doc.permalink,
+          headings,
+          text: getText(content, headings),
+        });
+        sections.push(...buildSections(doc, content, category));
+      }
+
+      actions.setGlobalData({entries, sections});
     },
   };
 }

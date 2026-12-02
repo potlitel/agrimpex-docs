@@ -194,6 +194,43 @@ La documentación cubre los siguientes módulos 📚:
 
 ---
 
+## 🤖 Asistente de búsqueda del manual
+
+La burbuja **Asistente** (abajo a la derecha) abre un chat que busca por secciones
+del manual en lenguaje natural. Funciona con el índice local generado en el
+build, sin modelos de lenguaje, backend ni conexión a internet, tanto en el
+sitio web como en la app de escritorio.
+
+- Escribe una consulta (por ejemplo, «cómo creo un usuario» o «desaduanaje») y
+  pulsa `Enter`.
+- El asistente muestra hasta tres secciones relevantes; usa **Ver en el manual**
+  para abrir la página y el ancla correspondientes.
+- Los chips de sugerencias permiten empezar con consultas frecuentes. Si no hay
+  resultados, propone alternativas.
+
+### 🔤 Ampliar stopwords y sinónimos
+
+Las stopwords en español y los sinónimos del dominio están en
+`src/components/DocsAssistant/normalization.mjs`. Para que una variante nueva
+encuentre el mismo contenido, añade una entrada en `SYNONYMS` con la variante
+normalizada (minúsculas y sin tildes) como clave y el término canónico como
+valor:
+
+```js
+export const SYNONYMS = {
+  // ...
+  container: 'contenedor',
+  documento: 'cedula',
+  shipment: 'envio',
+};
+```
+
+El mismo diccionario se aplica al indexar y al consultar. Después del cambio,
+vuelve a compilar con `npm run build` (o `npm run desktop:build` para la app de
+escritorio) y verifica la búsqueda con `npm run start:web`.
+
+---
+
 ## 🤝 Contribuciones
 
 ¡Las contribuciones son bienvenidas! 🎉 Por favor, lee las [guías de contribución](https://gitlab.eicma.cu/eicma/agrimpex) para más detalles.

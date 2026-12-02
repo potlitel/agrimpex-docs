@@ -2,7 +2,9 @@ import {useEffect} from 'react';
 import {useLocation} from '@docusaurus/router';
 import '@site/src/css/sidebar.css';
 import '@site/src/css/command-palette.css';
+import '@site/src/css/docs-assistant.css';
 import CommandPalette from '@site/src/components/CommandPalette/CommandPalette';
+import DocsAssistant from '@site/src/components/DocsAssistant/DocsAssistant';
 
 const SCROLL_THRESHOLD = 12;
 const REVEAL_SELECTOR =
@@ -101,6 +103,7 @@ export default function Root({children}) {
   return (
     <>
       <CommandPalette />
+      <DocsAssistant />
       {children}
     </>
   );
