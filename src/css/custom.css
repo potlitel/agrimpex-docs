@@ -258,7 +258,7 @@ html[data-scrolled='true'] .navbar__logo img {
 
 .ag-footer__grid {
   display: grid;
-  grid-template-columns: minmax(230px, 1.15fr) minmax(0, 2fr);
+  grid-template-columns: minmax(300px, 1.35fr) minmax(0, 2fr);
   gap: 2rem 3rem;
   align-items: start;
 }
@@ -281,14 +281,29 @@ html[data-scrolled='true'] .navbar__logo img {
 }
 
 .ag-footer__logo {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
+  width: auto;
+  height: 104px;
+  max-width: 160px;
+  flex: 0 0 auto;
   object-fit: contain;
-  padding: 3px;
-  border-radius: 10px;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.15));
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+[data-theme='dark'] .ag-footer__logo {
+  border-color: rgba(148, 163, 184, 0.28);
+  background-color: rgba(255, 255, 255, 0.08);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)) brightness(1.2)
+    saturate(1.1);
+}
+
+.ag-footer__brand-link:hover .ag-footer__logo {
+  transform: translateY(-1px) scale(1.03);
 }
 
 .ag-footer__brand-text {
@@ -454,6 +469,11 @@ html[data-scrolled='true'] .navbar__logo img {
 @media (max-width: 600px) {
   .ag-footer {
     padding-top: 2rem;
+  }
+
+  .ag-footer__logo {
+    height: 84px;
+    max-width: 132px;
   }
 
   .ag-footer__links {

@@ -102,8 +102,8 @@ export default function Footer() {
                   className="ag-footer__logo"
                   src={withBaseUrl(logo.src)}
                   alt={logo.alt ?? 'Agrimpex Caribe'}
-                  width="48"
-                  height="48"
+                  width="332"
+                  height="236"
                 />
                 <span className="ag-footer__brand-text">
                   <strong>Agrimpex Caribe</strong>

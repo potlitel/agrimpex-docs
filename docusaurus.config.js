@@ -110,7 +110,7 @@ const config = {
         style: 'dark',
         logo: {
           alt: 'Agrimpex Caribe',
-          src: 'img/logo.png',
+          src: 'img/logo-mark.png',
           href: '/docs/intro',
         },
         links: [
