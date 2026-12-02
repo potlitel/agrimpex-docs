@@ -25,28 +25,100 @@ Explica las páginas de error 404 y 500 del backoffice.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Código | 404 o 500. | No |
-| Mensaje | Detalle del error. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>404 o 500.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Mensaje</td>
+        <td>Detalle del error.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Regresar | Regresar | Público (sin autenticación) | `/dashboard` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Regresar</td>
+        <td>Regresar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/dashboard</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Códigos y recuperación
 
 El backoffice usa dos estados de error fuera del layout autenticado. `/error/404` muestra el encabezado «Página no encontrada» y el mensaje «¡La página que buscas no se encontró! Revisa si la dirección es la correcta o contacta con los administradores si crees que es un error.». `/error/500` muestra «Error del sistema» y el mensaje «¡Algo salió mal! Por favor, inténtelo de nuevo más tarde.», para fallos del servidor.
 
-| Ruta | Estado | Mensaje observado |
-|------|--------|-------------------|
-| `/error` | Redirección | La ruta vacía redirige a `/error/404`. |
-| `/error/404` | 404 | «Página no encontrada» — explica que la dirección puede ser incorrecta. |
-| `/error/500` | 500 | «Error del sistema» — pide reintentar más tarde. |
-| `/error/<otro>` y rutas no encontradas | Redirección | La ruta comodín del contenedor y la ruta comodín global llevan a `/error/404`. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Códigos y recuperación</caption>
+  <thead>
+    <tr>
+      <th scope="col">Ruta</th>
+      <th scope="col">Estado</th>
+      <th scope="col">Mensaje observado</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td><code>/error</code></td>
+        <td>Redirección</td>
+        <td>La ruta vacía redirige a <code>/error/404</code>.</td>
+      </tr>
+      <tr>
+        <td><code>/error/404</code></td>
+        <td>404</td>
+        <td>«Página no encontrada» — explica que la dirección puede ser incorrecta.</td>
+      </tr>
+      <tr>
+        <td><code>/error/500</code></td>
+        <td>500</td>
+        <td>«Error del sistema» — pide reintentar más tarde.</td>
+      </tr>
+      <tr>
+        <td><code>/error/&lt;otro&gt;</code> y rutas no encontradas</td>
+        <td>Redirección</td>
+        <td>La ruta comodín del contenedor y la ruta comodín global llevan a <code>/error/404</code>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 La recuperación se hace con el botón «Ir a la página de inicio» del contenedor de errores, que materializa la acción **Regresar** documentada más arriba: con una sesión válida vuelve al inicio (`/dashboard`); sin sesión, cierra la sesión pendiente. Ambas pantallas son públicas y no exigen autenticación para visualizarse.
 

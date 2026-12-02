@@ -27,20 +27,81 @@ Gestiona el nomenclador moneda del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de moneda. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de moneda.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/currency/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/currency/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/currency/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/currency/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/currency/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/currency/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/currency/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/currency/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,12 +117,47 @@ El panel **Filtrar** ofrece solo **Nombre**, un cuadro de texto que estrecha la 
 
 Cada fila puede abrirse con el botón de detalle (icono de ojo), que despliega una hoja lateral con los datos de la moneda. **Añadir** y el lápiz de edición no tienen `canAdd`/`canEdit` en la plantilla: los ve cualquier usuario que pueda entrar al módulo. La edición abre `/currency/edit?id=<id>`, con el identificador en un parámetro de consulta.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Consultar detalle | Ver (ojo) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/currency/list` |
-| Añadir moneda | Añadir | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/currency/add` |
-| Editar moneda | Editar (lápiz) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/currency/edit?id=<id>` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/currency/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Consultar detalle</td>
+        <td>Ver (ojo)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/currency/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir moneda</td>
+        <td>Añadir</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/currency/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar moneda</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/currency/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/currency/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 No hay botón **Eliminar** en la tabla, aunque el componente implementa el método `delete()`; desde la interfaz solo se pueden consultar, crear y editar monedas.
 
@@ -73,10 +169,35 @@ No hay botón **Eliminar** en la tabla, aunque el componente implementa el méto
 
 Las rutas `/currency/add` y `/currency/edit?id=<id>` comparten `CurrencyFormComponent`: en alta se muestra vacío y en edición se precarga el registro indicado por el parámetro `id`. La tarjeta se titula «Añadir Moneda» o «Editar Moneda».
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Nombre | Campo de texto | Sí | `required` → «Campo obligatorio.»; la rama de error `pattern` está en la plantilla pero el control no lleva ese validador. |
-| Código | Campo de texto | Sí | `required` → «Campo obligatorio.». |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> → «Campo obligatorio.»; la rama de error <code>pattern</code> está en la plantilla pero el control no lleva ese validador.</td>
+      </tr>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> → «Campo obligatorio.».</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 El botón **Regresar** vuelve al listado y **Guardar** envía el formulario. 
 

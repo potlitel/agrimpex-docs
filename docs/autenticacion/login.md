@@ -25,27 +25,99 @@ Permite ingresar al backoffice con un correo electrónico y una contraseña vige
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Correo electrónico | Correo registrado en el sistema. | Sí |
-| Contraseña | Contraseña de la cuenta. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Correo electrónico</td>
+        <td>Correo registrado en el sistema.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Contraseña</td>
+        <td>Contraseña de la cuenta.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Iniciar sesión | Iniciar | Público (sin autenticación) | `/auth/login` |
-| Recuperar clave | Recuperala aquí | Público (sin autenticación) | `/auth/forgot-password` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Iniciar sesión</td>
+        <td>Iniciar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/login</code></td>
+      </tr>
+      <tr>
+        <td>Recuperar clave</td>
+        <td>Recuperala aquí</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/forgot-password</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Formulario de inicio de sesión
 
 El formulario aparece bajo el título «Iniciar sesión en su cuenta» y usa dos controles de texto:
 
-| Campo | Control | Obligatorio | Validación |
-|-------|---------|-------------|------------|
-| Correo electrónico | Campo de texto de tipo email, sin autocompletado. | Sí | Debe estar presente y tener formato de correo válido. |
-| Contraseña | Campo de texto de tipo contraseña, sin autocompletado. | Sí | Debe estar presente. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario de inicio de sesión</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Correo electrónico</td>
+        <td>Campo de texto de tipo email, sin autocompletado.</td>
+        <td>Sí</td>
+        <td>Debe estar presente y tener formato de correo válido.</td>
+      </tr>
+      <tr>
+        <td>Contraseña</td>
+        <td>Campo de texto de tipo contraseña, sin autocompletado.</td>
+        <td>Sí</td>
+        <td>Debe estar presente.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 En el entorno local se precargan las credenciales por defecto del despliegue para agilizar las pruebas; en los entornos de desarrollo, preproducción y producción ambos campos se muestran vacíos. El envío se realiza con el botón **Iniciar**, que entra en estado de carga mientras la petición está en curso y lo abandona al terminar, tanto en acierto como en error. Al iniciar un nuevo intento se limpia cualquier aviso anterior.
 

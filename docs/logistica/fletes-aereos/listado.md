@@ -25,22 +25,91 @@ Consulta los fletes aéreos registrados y su estado.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| No. Factura | Número de factura. | No |
-| Naviera | Compañía transportista. | No |
-| Estado | Estado del flete. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. Factura</td>
+        <td>Número de factura.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Naviera</td>
+        <td>Compañía transportista.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado del flete.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/list` |
-| Recargar | Recargar | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

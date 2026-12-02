@@ -25,19 +25,74 @@ Genera reportes operativos específicos del módulo logístico.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Tipo de Reporte | Reporte logístico a generar. | No |
-| Rango de fechas de arribo | Período de consulta. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Tipo de Reporte</td>
+        <td>Reporte logístico a generar.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Rango de fechas de arribo</td>
+        <td>Período de consulta.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Generar | Generar | Administrador, Especialista, Consultor o Logístico | `/logistic/reports` |
-| Exportar Excel | Exportar Excel | Administrador, Especialista, Consultor o Logístico | `/logistic/reports` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Generar</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/reports</code></td>
+      </tr>
+      <tr>
+        <td>Exportar Excel</td>
+        <td>Exportar Excel</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/reports</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Generación y exportación
 

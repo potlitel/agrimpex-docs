@@ -27,33 +27,128 @@ Consulta los grupos y sus roles asignados.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del grupo. | No |
-| Activo | Estado del grupo. | No |
-| Roles | Roles del grupo. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del grupo.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Estado del grupo.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Roles</td>
+        <td>Roles del grupo.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador | `/management/group/list` |
-| Recargar | Recargar | Administrador | `/management/group/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/group/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/group/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador</td>
+        <td><code>/management/group/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador</td>
+        <td><code>/management/group/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/group/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/group/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Filtros del listado
 
 A diferencia del listado de usuarios, `GroupListComponent` no declara `reactiveFilters` ni monta el panel `ui-table-filter-sheet`: **no hay panel de filtros** y, por tanto, no hay botón **Filtrar** ni criterios de género, rol, fecha o estado. Aunque la tabla Campos anterior incluye una fila genérica «Filtrar», el componente no la implementa.
 
-| Mecanismo | Control | Efecto |
-|-----------|---------|--------|
-| Búsqueda | Campo **Buscar** del componente genérico de tabla | Filtra los grupos por nombre (`tableSearchableFields = ['name']`). |
-| Recarga | Botón **Recargar** | Vuelve a consultar el listado sin cambiar la búsqueda. |
-| Ordenación | Flechas de las columnas Nombre y Roles | Ordena por `name` o por `roles`; la columna Activo no es ordenable. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Filtros del listado</caption>
+  <thead>
+    <tr>
+      <th scope="col">Mecanismo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Búsqueda</td>
+        <td>Campo <strong>Buscar</strong> del componente genérico de tabla</td>
+        <td>Filtra los grupos por nombre (<code>tableSearchableFields = ['name']</code>).</td>
+      </tr>
+      <tr>
+        <td>Recarga</td>
+        <td>Botón <strong>Recargar</strong></td>
+        <td>Vuelve a consultar el listado sin cambiar la búsqueda.</td>
+      </tr>
+      <tr>
+        <td>Ordenación</td>
+        <td>Flechas de las columnas Nombre y Roles</td>
+        <td>Ordena por <code>name</code> o por <code>roles</code>; la columna Activo no es ordenable.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Los roles se muestran como etiquetas y, como máximo, las dos primeras (`rolesLimitToShow = 2`); el resto queda resumido en el propio componente de etiquetas.
 
@@ -66,12 +161,47 @@ Los roles se muestran como etiquetas y, como máximo, las dos primeras (`rolesLi
 
 Cada fila muestra Nombre, Activo, Roles y una columna **Acciones** alineada a la derecha; la paginación y la ordenación las gestiona la tabla genérica.
 
-| Operación | Botón | Rol | Ruta o condición |
-|-----------|-------|-----|------------------|
-| Alta | **Añadir**, en la barra de herramientas | Administrador | `/management/group/add` |
-| Edición | Icono lápiz (`title` «Editar grupo») | Administrador | `/management/group/edit/:id`; el identificador numérico se convierte a IRI antes de navegar. |
-| Activación y desactivación | Interruptor de la columna Activo | Administrador | `toggleGroupActive` → `toggleState(id, valor)`; si falla, el interruptor se revierte y se muestra un aviso. |
-| Eliminación | Icono papelera (`title` «Eliminar grupo») | Administrador | Confirmación previa y recarga del listado; solo para grupos que no sean el predeterminado. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Operación</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta o condición</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Alta</td>
+        <td><strong>Añadir</strong>, en la barra de herramientas</td>
+        <td>Administrador</td>
+        <td><code>/management/group/add</code></td>
+      </tr>
+      <tr>
+        <td>Edición</td>
+        <td>Icono lápiz (<code>title</code> «Editar grupo»)</td>
+        <td>Administrador</td>
+        <td><code>/management/group/edit/:id</code>; el identificador numérico se convierte a IRI antes de navegar.</td>
+      </tr>
+      <tr>
+        <td>Activación y desactivación</td>
+        <td>Interruptor de la columna Activo</td>
+        <td>Administrador</td>
+        <td><code>toggleGroupActive</code> → <code>toggleState(id, valor)</code>; si falla, el interruptor se revierte y se muestra un aviso.</td>
+      </tr>
+      <tr>
+        <td>Eliminación</td>
+        <td>Icono papelera (<code>title</code> «Eliminar grupo»)</td>
+        <td>Administrador</td>
+        <td>Confirmación previa y recarga del listado; solo para grupos que no sean el predeterminado.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 El grupo por defecto del sistema queda fuera de las tres operaciones de fila: su interruptor aparece deshabilitado con el aviso «Grupo por defecto del sistema (no se puede modificar ni eliminar)» y no se le muestran los botones de edición ni de eliminación (`@if (!item.isDefault)`). En el entorno local las filas proceden de grupos marcados como predeterminados, por lo que la captura muestra la columna **Acciones** vacía; los botones aparecen en cuanto se lista un grupo no predeterminado. El guard de la rama `group` (`AccessGuardCanMatchFn`) limita el segmento a `ROLE_ADMIN`, de modo que solo un administrador puede ejecutar estas acciones.
 

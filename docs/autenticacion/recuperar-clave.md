@@ -25,17 +25,65 @@ Envía un código de restablecimiento al correo electrónico indicado.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Correo electrónico | Correo registrado en el sistema. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Correo electrónico</td>
+        <td>Correo registrado en el sistema.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Enviar código | Enviar | Público (sin autenticación) | `/auth/forgot-password` |
-| Continuar a nueva clave | Continuar | Público (sin autenticación) | `/auth/new-password` |
-| Cancelar | Cancelar | Público (sin autenticación) | `/auth/login` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Enviar código</td>
+        <td>Enviar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/forgot-password</code></td>
+      </tr>
+      <tr>
+        <td>Continuar a nueva clave</td>
+        <td>Continuar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/new-password</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/login</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Formulario de recuperación

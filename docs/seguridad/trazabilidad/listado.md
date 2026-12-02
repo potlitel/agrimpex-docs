@@ -25,35 +25,149 @@ Consulta los eventos de trazabilidad registrados en el sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Contenedor | Identificador del contenedor. | No |
-| No. BL | Conocimiento de embarque. | No |
-| Estado | Estado del evento. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. BL</td>
+        <td>Conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado del evento.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/security/trace/list` |
-| Recargar | Recargar | Administrador o Especialista | `/security/trace/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/security/trace/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/security/trace/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
 El botón **Filtrar** de la barra de herramientas abre un panel lateral (`ui-table-filter-sheet`) con ocho criterios declarados en `formFilter`. Los cambios se aplican de forma reactiva tras 650 ms de inactividad, se descartan los valores vacíos y el botón **Limpiar** restablece los criterios y la ordenación.
 
-| Filtro | Control | Valores admitidos | Efecto |
-|--------|---------|-------------------|--------|
-| Usuario | Campo de texto (`userIdentifier`) | Texto libre; coincide con el identificador de usuario. | Reduce la tabla a las trazas de ese usuario; es también el campo de búsqueda rápida (`USER_IDENTIFIER`). |
-| Rol | Selector (`ui-select`, control `userRole`) | Los roles disponibles (`AVAILABLE_ROLES`); placeholder «Seleccionar». | Muestra solo los eventos realizados con el rol elegido. |
-| Fecha de Creación | Campo de texto con selector de rango (`mwlFlatpickr`, `mode="range"`) | Dos fechas, desde y hasta; placeholder «Seleccionar». | Envía `after` con el inicio del día elegido y `before` con el final del día elegido. Si falta alguna fecha, el rango se ignora. |
-| Modulo | Selector (`ui-select`, control `module`) precedido de un campo **Buscar** que filtra las opciones | `AVAILABLE_MODULES` más los módulos que lleguen por parámetro de URL. | Limita los eventos al módulo seleccionado; el campo de búsqueda solo filtra la lista de opciones. |
-| Acción | Selector (`ui-select`, control `action`) | `CREATE`, `UPDATE` y `DELETE`. | Muestra únicamente las trazas con esa acción. |
-| Entidad | Campo de texto (`entityClass`), ejemplo `App\Entity\Client` | Nombre de clase, completo o abreviado. | Se normaliza al nombre corto tras la última `\` porque el backend aplica `LIKE` sobre `entityClass`. |
-| ID Entidad | Campo de texto (`entityId`) | Identificador de la entidad auditada. | Aísla los eventos de un registro concreto. |
-| ID Correlación | Campo de texto (`correlationId`) | Identificador de correlación de la traza. | Permite localizar la traza asociada a una notificación; se precarga desde el parámetro `traceId` de la URL. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Filtros del listado</caption>
+  <thead>
+    <tr>
+      <th scope="col">Filtro</th>
+      <th scope="col">Control</th>
+      <th scope="col">Valores admitidos</th>
+      <th scope="col">Efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Usuario</td>
+        <td>Campo de texto (<code>userIdentifier</code>)</td>
+        <td>Texto libre; coincide con el identificador de usuario.</td>
+        <td>Reduce la tabla a las trazas de ese usuario; es también el campo de búsqueda rápida (<code>USER_IDENTIFIER</code>).</td>
+      </tr>
+      <tr>
+        <td>Rol</td>
+        <td>Selector (<code>ui-select</code>, control <code>userRole</code>)</td>
+        <td>Los roles disponibles (<code>AVAILABLE_ROLES</code>); placeholder «Seleccionar».</td>
+        <td>Muestra solo los eventos realizados con el rol elegido.</td>
+      </tr>
+      <tr>
+        <td>Fecha de Creación</td>
+        <td>Campo de texto con selector de rango (<code>mwlFlatpickr</code>, <code>mode="range"</code>)</td>
+        <td>Dos fechas, desde y hasta; placeholder «Seleccionar».</td>
+        <td>Envía <code>after</code> con el inicio del día elegido y <code>before</code> con el final del día elegido. Si falta alguna fecha, el rango se ignora.</td>
+      </tr>
+      <tr>
+        <td>Modulo</td>
+        <td>Selector (<code>ui-select</code>, control <code>module</code>) precedido de un campo <strong>Buscar</strong> que filtra las opciones</td>
+        <td><code>AVAILABLE_MODULES</code> más los módulos que lleguen por parámetro de URL.</td>
+        <td>Limita los eventos al módulo seleccionado; el campo de búsqueda solo filtra la lista de opciones.</td>
+      </tr>
+      <tr>
+        <td>Acción</td>
+        <td>Selector (<code>ui-select</code>, control <code>action</code>)</td>
+        <td><code>CREATE</code>, <code>UPDATE</code> y <code>DELETE</code>.</td>
+        <td>Muestra únicamente las trazas con esa acción.</td>
+      </tr>
+      <tr>
+        <td>Entidad</td>
+        <td>Campo de texto (<code>entityClass</code>), ejemplo <code>App\Entity\Client</code></td>
+        <td>Nombre de clase, completo o abreviado.</td>
+        <td>Se normaliza al nombre corto tras la última <code>\\</code> porque el backend aplica <code>LIKE</code> sobre <code>entityClass</code>.</td>
+      </tr>
+      <tr>
+        <td>ID Entidad</td>
+        <td>Campo de texto (<code>entityId</code>)</td>
+        <td>Identificador de la entidad auditada.</td>
+        <td>Aísla los eventos de un registro concreto.</td>
+      </tr>
+      <tr>
+        <td>ID Correlación</td>
+        <td>Campo de texto (<code>correlationId</code>)</td>
+        <td>Identificador de correlación de la traza.</td>
+        <td>Permite localizar la traza asociada a una notificación; se precarga desde el parámetro <code>traceId</code> de la URL.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Además del panel, la tabla muestra las columnas Usuario, Rol, Fecha de Creación, Modulo, Acción, Entidad, ID Entidad y Cambios, y ofrece un campo **Buscar** para localizar registros por identificador de usuario. Las columnas y los filtros son de solo lectura: no hay altas, ediciones ni borrados desde este listado.
 
@@ -65,11 +179,37 @@ Además del panel, la tabla muestra las columnas Usuario, Rol, Fecha de Creació
 
 Solo están disponibles las operaciones de consulta, para **Administrador o Especialista**:
 
-| Operación | Control | Condición y efecto |
-|-----------|---------|--------------------|
-| Búsqueda rápida | Campo **Buscar** de la tabla | Filtra sobre `USER_IDENTIFIER`, el único campo declarado como searchable por el repositorio de trazas. Se combina con los filtros del panel. |
-| Recarga | Botón **Recargar** | Vuelve a consultar el listado con el filtro y la ordenación vigentes. |
-| Diferencias | Botón **1 cambio** / **N cambios** de la columna **Cambios** | Se muestra solo cuando la traza tiene `oldValues` o `newValues`; si no hay cambios, la celda muestra «-». Abre el diálogo de comparación. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Operación</th>
+      <th scope="col">Control</th>
+      <th scope="col">Condición y efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Búsqueda rápida</td>
+        <td>Campo <strong>Buscar</strong> de la tabla</td>
+        <td>Filtra sobre <code>USER_IDENTIFIER</code>, el único campo declarado como searchable por el repositorio de trazas. Se combina con los filtros del panel.</td>
+      </tr>
+      <tr>
+        <td>Recarga</td>
+        <td>Botón <strong>Recargar</strong></td>
+        <td>Vuelve a consultar el listado con el filtro y la ordenación vigentes.</td>
+      </tr>
+      <tr>
+        <td>Diferencias</td>
+        <td>Botón <strong>1 cambio</strong> / <strong>N cambios</strong> de la columna <strong>Cambios</strong></td>
+        <td>Se muestra solo cuando la traza tiene <code>oldValues</code> o <code>newValues</code>; si no hay cambios, la celda muestra «-». Abre el diálogo de comparación.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 El diálogo de diferencias presenta una tabla **Campo | Antes | Después** construida desde los valores antiguos y nuevos de la traza. Los campos que ya no existen se marcan como «eliminado»; los valores que son referencias a entidades se resuelven a etiquetas legibles cuando el catálogo está disponible. El pie del diálogo muestra usuario, rol, acción, fecha, IP e ID de correlación. Se cierra con el botón **X** de la cabecera.
 

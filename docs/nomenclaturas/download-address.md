@@ -27,20 +27,81 @@ Gestiona el nomenclador dirección de descarga del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de dirección de descarga. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de dirección de descarga.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/download-address/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/download-address/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/download-address/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/download-address/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/download-address/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,14 +117,59 @@ El panel **Filtrar** muestra **Licencia Sanitaria**, **Dirección** y **Activida
 
 **Añadir** está sujeto a `canAdd` sobre `DireccionDescarga`. El ojo abre una hoja de detalle con el botón **Salir**; el lápiz edita en `/download-address/edit?id=<id>`, el conmutador de **Estado** exige `canEdit` y la papelera `canDelete`.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir dirección | Añadir | Administrador | `/management/nomenclatures/download-address/add` |
-| Consultar detalle | Ver (ojo) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/download-address/list` |
-| Editar dirección | Editar (lápiz) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/download-address/edit?id=<id>` |
-| Cambiar estado | Conmutador Estado | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/download-address/list` |
-| Eliminar dirección | Eliminar (papelera) | Administrador | `/management/nomenclatures/download-address/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/download-address/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir dirección</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/download-address/add</code></td>
+      </tr>
+      <tr>
+        <td>Consultar detalle</td>
+        <td>Ver (ojo)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+      <tr>
+        <td>Editar dirección</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/download-address/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Estado</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar dirección</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/download-address/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -75,14 +181,59 @@ El panel **Filtrar** muestra **Licencia Sanitaria**, **Dirección** y **Activida
 
 `DownloadAddressFormComponent` atiende `/download-address/add` y `/download-address/edit?id=<id>`, con el identificador en la consulta.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Licencia Sanitaria | Campo de texto | Sí | `required` y longitud máxima 50; «Campo obligatorio.». |
-| Fecha de vencimiento | Selector de fecha | Sí | `required` → «Campo obligatorio.». |
-| Dirección | Área de texto | Sí | `required` y longitud máxima 500. |
-| Actividad | Área de texto | Sí | `required` y longitud máxima 500. |
-| Clientes | Selector múltiple | No | Placeholder «Seleccionar clientes...». |
-| Activo | Conmutador | No | Enlazado a `status`. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Licencia Sanitaria</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 50; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Fecha de vencimiento</td>
+        <td>Selector de fecha</td>
+        <td>Sí</td>
+        <td><code>required</code> → «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Dirección</td>
+        <td>Área de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 500.</td>
+      </tr>
+      <tr>
+        <td>Actividad</td>
+        <td>Área de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 500.</td>
+      </tr>
+      <tr>
+        <td>Clientes</td>
+        <td>Selector múltiple</td>
+        <td>No</td>
+        <td>Placeholder «Seleccionar clientes...».</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Enlazado a <code>status</code>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar** en alta; **Actualizar** en edición. 
 

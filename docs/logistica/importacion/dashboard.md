@@ -25,19 +25,74 @@ Muestra el estado general de las importaciones y abre los listados operativos.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contenedor | Identificador del contenedor. | No |
-| No. BL | Número de conocimiento de embarque. | No |
-| Días en puerto | Permanencia del contenedor en terminal. | No |
-| Estado | Estado logístico actual. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. BL</td>
+        <td>Número de conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Días en puerto</td>
+        <td>Permanencia del contenedor en terminal.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado logístico actual.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/import` |
-| Ver estadísticas | Acceder | Administrador, Especialista, Consultor o Logístico | `/logistic/import/stats` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/import</code></td>
+      </tr>
+      <tr>
+        <td>Ver estadísticas</td>
+        <td>Acceder</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/import/stats</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Interpretación del panel
 

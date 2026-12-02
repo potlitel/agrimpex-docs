@@ -25,18 +25,69 @@ Registra y consulta la recepción de contenedores en la puerta de la terminal.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contenedor | Identificador del contenedor. | No |
-| No. Orden | Orden de entrega asociada. | No |
-| Estado | Estado de recepción. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. Orden</td>
+        <td>Orden de entrega asociada.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado de recepción.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Logístico o Calidad | `/logistic/import/recepcion-puerta` |
-| Recargar | Recargar | Administrador, Especialista, Consultor o Logístico | `/logistic/import/recepcion-puerta` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/import/recepcion-puerta</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/import/recepcion-puerta</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Operaciones y estados
 

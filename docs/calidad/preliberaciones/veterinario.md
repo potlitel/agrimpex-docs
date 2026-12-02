@@ -27,35 +27,144 @@ Gestiona preliberación veterinaria del módulo Calidad.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Contenedor | Contenedor evaluado. | No |
-| No. BL | Conocimiento de embarque. | No |
-| Estado | Estado del trámite. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Contenedor</td>
+        <td>Contenedor evaluado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. BL</td>
+        <td>Conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado del trámite.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Crear | Añadir | Administrador, Especialista, Logístico o Calidad | `/calidad/preliberations/veterinary/add` |
-| Editar | Editar | Administrador, Especialista, Logístico o Calidad | `/calidad/preliberations/veterinary/edit/:id` |
-| Guardar | Guardar | Administrador, Especialista, Logístico o Calidad | `Formulario actual` |
-| Cancelar | Cancelar | Administrador, Especialista, Logístico o Calidad | `Listado del módulo` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Crear</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/calidad/preliberations/veterinary/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar</td>
+        <td>Editar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/calidad/preliberations/veterinary/edit/:id</code></td>
+      </tr>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Formulario actual</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Listado del módulo</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Filtros del listado
 
 El listado de preliberaciones veterinarias ofrece el panel lateral **Filtrar**, píldoras de estado y selector de año. Los filtros se combinan y se aplican de forma reactiva.
 
-| Filtro | Control | Valores admitidos | Efecto |
-|--------|---------|-------------------|--------|
-| No. Permiso (`permitNo`) | Campo de texto | Texto libre | Localiza la preliberación por número de permiso. |
-| Buque/Vuelo (`shipName`) | Campo de texto | Texto libre | Busca por motonave, buque o vuelo. |
-| BL (`blNo`) | Campo de texto | Texto libre | Filtra por número de conocimiento de embarque. |
-| Estado (`status`) | Píldoras y selector del panel | Todos, En proceso, Enviada, Pendiente, Aprobado, Rechazado | Muestra solo las preliberaciones en el estado indicado. |
-| Año (`year`) | Selector desplegable | Todos los años y los seis últimos ejercicios | Limita la consulta al ejercicio elegido. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Filtros del listado</caption>
+  <thead>
+    <tr>
+      <th scope="col">Filtro</th>
+      <th scope="col">Control</th>
+      <th scope="col">Valores admitidos</th>
+      <th scope="col">Efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. Permiso (<code>permitNo</code>)</td>
+        <td>Campo de texto</td>
+        <td>Texto libre</td>
+        <td>Localiza la preliberación por número de permiso.</td>
+      </tr>
+      <tr>
+        <td>Buque/Vuelo (<code>shipName</code>)</td>
+        <td>Campo de texto</td>
+        <td>Texto libre</td>
+        <td>Busca por motonave, buque o vuelo.</td>
+      </tr>
+      <tr>
+        <td>BL (<code>blNo</code>)</td>
+        <td>Campo de texto</td>
+        <td>Texto libre</td>
+        <td>Filtra por número de conocimiento de embarque.</td>
+      </tr>
+      <tr>
+        <td>Estado (<code>status</code>)</td>
+        <td>Píldoras y selector del panel</td>
+        <td>Todos, En proceso, Enviada, Pendiente, Aprobado, Rechazado</td>
+        <td>Muestra solo las preliberaciones en el estado indicado.</td>
+      </tr>
+      <tr>
+        <td>Año (<code>year</code>)</td>
+        <td>Selector desplegable</td>
+        <td>Todos los años y los seis últimos ejercicios</td>
+        <td>Limita la consulta al ejercicio elegido.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ![Preliberación veterinaria — panel de filtros del listado](/img/screenshots/calidad/preliberaciones/veterinario-filtros.png)
 
@@ -63,14 +172,59 @@ El listado de preliberaciones veterinarias ofrece el panel lateral **Filtrar**, 
 
 ## Operaciones y documentos
 
-| Operación | Botón | Rol | Ruta o condición |
-|-----------|-------|-----|------------------|
-| Alta | **Añadir** | Administrador, Especialista o Logístico | `/calidad/preliberations/veterinary/add` |
-| Edición | Icono lápiz de la fila | Administrador, Especialista o Logístico | `/calidad/preliberations/veterinary/edit/:id` |
-| Eliminación | Icono papelera de la fila | Administrador, Especialista o Logístico | Desde el listado, previa confirmación. |
-| Detalles | Fila / **Ver Detalles** | Roles con acceso de consulta al módulo | Abre el modal con el resumen de la preliberación. |
-| Vista previa y descarga | **Elaborar Modelo** → **Vista Previa del Documento** → **Descargar PDF** | Roles con acceso de consulta al módulo | Genera el modelo PDF de la preliberación veterinaria. |
-| Exportación | **Generar Excel (.xlsx)** | Roles con acceso de consulta al módulo | Abre un diálogo de selección de campos. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y documentos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Operación</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta o condición</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Alta</td>
+        <td><strong>Añadir</strong></td>
+        <td>Administrador, Especialista o Logístico</td>
+        <td><code>/calidad/preliberations/veterinary/add</code></td>
+      </tr>
+      <tr>
+        <td>Edición</td>
+        <td>Icono lápiz de la fila</td>
+        <td>Administrador, Especialista o Logístico</td>
+        <td><code>/calidad/preliberations/veterinary/edit/:id</code></td>
+      </tr>
+      <tr>
+        <td>Eliminación</td>
+        <td>Icono papelera de la fila</td>
+        <td>Administrador, Especialista o Logístico</td>
+        <td>Desde el listado, previa confirmación.</td>
+      </tr>
+      <tr>
+        <td>Detalles</td>
+        <td>Fila / <strong>Ver Detalles</strong></td>
+        <td>Roles con acceso de consulta al módulo</td>
+        <td>Abre el modal con el resumen de la preliberación.</td>
+      </tr>
+      <tr>
+        <td>Vista previa y descarga</td>
+        <td><strong>Elaborar Modelo</strong> → <strong>Vista Previa del Documento</strong> → <strong>Descargar PDF</strong></td>
+        <td>Roles con acceso de consulta al módulo</td>
+        <td>Genera el modelo PDF de la preliberación veterinaria.</td>
+      </tr>
+      <tr>
+        <td>Exportación</td>
+        <td><strong>Generar Excel (.xlsx)</strong></td>
+        <td>Roles con acceso de consulta al módulo</td>
+        <td>Abre un diálogo de selección de campos.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 La ruta alternativa `/logistic/preliberations/veterinary/...` carga el mismo componente; el documento canónico permanece en Calidad.
 
@@ -84,20 +238,95 @@ Las rutas `/calidad/preliberations/veterinary/add` y `/calidad/preliberations/ve
 
 ### Pestaña Datos Generales
 
-| Campo | Control | Obligatorio | Observaciones |
-|-------|---------|-------------|---------------|
-| Tipo de servicio (`serviceType`) | Selector | Sí | Define el tipo de preliberación. |
-| Fecha (`requestDate`) | Fecha | Sí | Campo obligatorio. |
-| Motonave (Buque) (`shipId`) | Selector | Sí | Embarcación del trámite. |
-| País de Procedencia (`countryId`) | Selector | Sí | País de origen declarado. |
-| BL (`manifestNo`) | Selector de BL | Sí | «Debe seleccionar un BL»; de él dependen contenedores y clientes. |
-| Consignado por (`consignedBy`) | Texto | No | Placeholder: «Escriba el consignatario». |
-| Portado por (`carriedBy`) | Texto | No | Placeholder: «Escriba el porteador». |
-| No. Permiso (`permitNo`) | Texto | No | Número asignado a la preliberación. |
-| Solicita (`solicitanteId`) | Selector | No | Solicitante del trámite. |
-| Estado (`status`) | Selector | No | Estado de la preliberación. |
-| Contenedores del BL (`containerIds`) | Selección múltiple | Sí | «Debe seleccionar al menos un contenedor»; se cargan al elegir el BL. |
-| Permiso de Importación (`importPermitNo`) | Texto | No | Se muestra junto a su vigencia y productos autorizados. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Pestaña Datos Generales</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Observaciones</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Tipo de servicio (<code>serviceType</code>)</td>
+        <td>Selector</td>
+        <td>Sí</td>
+        <td>Define el tipo de preliberación.</td>
+      </tr>
+      <tr>
+        <td>Fecha (<code>requestDate</code>)</td>
+        <td>Fecha</td>
+        <td>Sí</td>
+        <td>Campo obligatorio.</td>
+      </tr>
+      <tr>
+        <td>Motonave (Buque) (<code>shipId</code>)</td>
+        <td>Selector</td>
+        <td>Sí</td>
+        <td>Embarcación del trámite.</td>
+      </tr>
+      <tr>
+        <td>País de Procedencia (<code>countryId</code>)</td>
+        <td>Selector</td>
+        <td>Sí</td>
+        <td>País de origen declarado.</td>
+      </tr>
+      <tr>
+        <td>BL (<code>manifestNo</code>)</td>
+        <td>Selector de BL</td>
+        <td>Sí</td>
+        <td>«Debe seleccionar un BL»; de él dependen contenedores y clientes.</td>
+      </tr>
+      <tr>
+        <td>Consignado por (<code>consignedBy</code>)</td>
+        <td>Texto</td>
+        <td>No</td>
+        <td>Placeholder: «Escriba el consignatario».</td>
+      </tr>
+      <tr>
+        <td>Portado por (<code>carriedBy</code>)</td>
+        <td>Texto</td>
+        <td>No</td>
+        <td>Placeholder: «Escriba el porteador».</td>
+      </tr>
+      <tr>
+        <td>No. Permiso (<code>permitNo</code>)</td>
+        <td>Texto</td>
+        <td>No</td>
+        <td>Número asignado a la preliberación.</td>
+      </tr>
+      <tr>
+        <td>Solicita (<code>solicitanteId</code>)</td>
+        <td>Selector</td>
+        <td>No</td>
+        <td>Solicitante del trámite.</td>
+      </tr>
+      <tr>
+        <td>Estado (<code>status</code>)</td>
+        <td>Selector</td>
+        <td>No</td>
+        <td>Estado de la preliberación.</td>
+      </tr>
+      <tr>
+        <td>Contenedores del BL (<code>containerIds</code>)</td>
+        <td>Selección múltiple</td>
+        <td>Sí</td>
+        <td>«Debe seleccionar al menos un contenedor»; se cargan al elegir el BL.</td>
+      </tr>
+      <tr>
+        <td>Permiso de Importación (<code>importPermitNo</code>)</td>
+        <td>Texto</td>
+        <td>No</td>
+        <td>Se muestra junto a su vigencia y productos autorizados.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 También se registran los **Certificados Veterinarios** y **Certificados de Calidad** (al menos uno de cada tipo), mediante **Adicionar Certificado Veterinario** y **Adicionar Certificado de Calidad**.
 

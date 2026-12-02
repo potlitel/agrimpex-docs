@@ -25,19 +25,74 @@ Consulta los contenedores extraídos de terminal y su fecha de salida.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contenedor | Identificador del contenedor. | No |
-| Entrada | Fecha de ingreso. | No |
-| Salida | Fecha de extracción. | No |
-| Días | Días en terminal. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Entrada</td>
+        <td>Fecha de ingreso.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Salida</td>
+        <td>Fecha de extracción.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Días</td>
+        <td>Días en terminal.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/extracted-containers` |
-| Recargar | Recargar | Administrador, Especialista, Consultor o Logístico | `/logistic/extracted-containers` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/extracted-containers</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/extracted-containers</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

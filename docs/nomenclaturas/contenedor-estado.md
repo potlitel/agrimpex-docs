@@ -27,20 +27,81 @@ Gestiona el nomenclador estados del contenedor del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de estados del contenedor. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de estados del contenedor.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/containers-state/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/containers-state/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/containers-state/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/containers-state/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/containers-state/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/containers-state/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/containers-state/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/containers-state/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,12 +117,47 @@ El panel **Filtrar** incluye **Nombre**, de texto, y **Activo**, conmutador que 
 
 Los botones **Añadir** y de edición están condicionados a `canAdd`/`canEdit` sobre `EstadoContenedor`; el conmutador de la columna **Activo** cambia el estado y la edición navega a `/containers-state/edit?id=<id>`. No se ofrece eliminación desde la tabla.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir estado | Añadir | Administrador | `/management/nomenclatures/containers-state/add` |
-| Editar estado | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/containers-state/edit?id=<id>` |
-| Cambiar estado | Conmutador Activo | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/containers-state/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/containers-state/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir estado</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/containers-state/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar estado</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/containers-state/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Activo</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/containers-state/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/containers-state/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -73,10 +169,35 @@ Los botones **Añadir** y de edición están condicionados a `canAdd`/`canEdit` 
 
 `ContainerStateFormComponent` es el formulario compartido por `/containers-state/add` y `/containers-state/edit?id=<id>`.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Nombre | Campo de texto | Sí | `required` con patrón sin números: «Campo obligatorio.» o «No se permiten caracteres numéricos (0-9) en este campo.». |
-| Activo | Conmutador | No | Inicializado en `true`. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> con patrón sin números: «Campo obligatorio.» o «No se permiten caracteres numéricos (0-9) en este campo.».</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Inicializado en <code>true</code>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar**. 
 

@@ -25,22 +25,91 @@ Registra o edita un despacho aduanero con el mismo formulario.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| No. Desaduane | Dato del formulario. | Sí |
-| No. DM | Dato del formulario. | Sí |
-| Fecha DM | Dato del formulario. | Sí |
-| Contenedor | Dato del formulario. | Sí |
-| Observaciones | Dato del formulario. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. Desaduane</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>No. DM</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Fecha DM</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Contenedor</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Observaciones</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Crear | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/desaduanes/add` |
-| Editar | Editar | Administrador, Especialista, Logístico o Calidad | `/logistic/desaduanes/edit/:id` |
-| Guardar | Guardar | Administrador, Especialista, Logístico o Calidad | `Formulario actual` |
-| Cancelar | Cancelar | Administrador, Especialista, Logístico o Calidad | `Listado del módulo` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Crear</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/desaduanes/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar</td>
+        <td>Editar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/desaduanes/edit/:id</code></td>
+      </tr>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Formulario actual</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Listado del módulo</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

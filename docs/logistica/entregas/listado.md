@@ -25,28 +25,122 @@ Busca y administra las órdenes de entrega de contenedores.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| No Orden | Número de orden de entrega. | No |
-| Proveedor | Proveedor del BL. | No |
-| Especialista | Especialista asignado. | No |
-| Estado | Estado de la orden. | No |
-| Productos | Productos declarados. | No |
-| Cliente | Cliente del producto. | No |
-| Contenedor | Contenedor asociado. | No |
-| No. BL | Conocimiento de embarque. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No Orden</td>
+        <td>Número de orden de entrega.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Proveedor</td>
+        <td>Proveedor del BL.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Especialista</td>
+        <td>Especialista asignado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado de la orden.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Productos</td>
+        <td>Productos declarados.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Cliente</td>
+        <td>Cliente del producto.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Contenedor</td>
+        <td>Contenedor asociado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. BL</td>
+        <td>Conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/delivery-orders/list` |
-| Recargar | Recargar | Administrador, Especialista, Consultor o Logístico | `/logistic/delivery-orders/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/delivery-orders/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/logistic/delivery-orders/list` |
-| Exportar | Exportar Excel | Administrador, Especialista, Consultor o Logístico | `/logistic/delivery-orders/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/delivery-orders/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/delivery-orders/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/delivery-orders/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/delivery-orders/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Exportar Excel</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/delivery-orders/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

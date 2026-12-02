@@ -25,16 +25,58 @@ Ofrece un chat de apoyo para consultas sobre el uso del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Escribe tu consulta... | Campo de texto del mensaje. | Sí |
-| Respuesta | Mensaje devuelto por el asistente. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Escribe tu consulta...</td>
+        <td>Campo de texto del mensaje.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Respuesta</td>
+        <td>Mensaje devuelto por el asistente.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Enviar | Enviar | Todo usuario autenticado | `/ai-assistant` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Enviar</td>
+        <td>Enviar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/ai-assistant</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Uso del asistente

@@ -27,21 +27,87 @@ Valida un documento mediante su código CSV y muestra el resultado de la verific
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Código | Código CSV introducido o recibido por ruta. | Sí |
-| Tipo | Naturaleza del documento verificado. | No |
-| Resultado | Estado de validez del documento. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Código CSV introducido o recibido por ruta.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Tipo</td>
+        <td>Naturaleza del documento verificado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Resultado</td>
+        <td>Estado de validez del documento.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Todo usuario autenticado | `/verification` |
-| Copiar | Copiar | Todo usuario autenticado | `/verification` |
-| Descargar | Descargar | Todo usuario autenticado | `/verification` |
-| Imprimir | Imprimir | Todo usuario autenticado | `/verification` |
-| Contactar | Contacto | Todo usuario autenticado | `/contact` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/verification</code></td>
+      </tr>
+      <tr>
+        <td>Copiar</td>
+        <td>Copiar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/verification</code></td>
+      </tr>
+      <tr>
+        <td>Descargar</td>
+        <td>Descargar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/verification</code></td>
+      </tr>
+      <tr>
+        <td>Imprimir</td>
+        <td>Imprimir</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/verification</code></td>
+      </tr>
+      <tr>
+        <td>Contactar</td>
+        <td>Contacto</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/contact</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Uso de la verificación
 

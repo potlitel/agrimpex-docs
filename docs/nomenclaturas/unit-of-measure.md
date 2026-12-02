@@ -27,20 +27,81 @@ Gestiona el nomenclador unidad de medida del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de unidad de medida. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de unidad de medida.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/unit-of-measure/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/unit-of-measure/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/unit-of-measure/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/unit-of-measure/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,13 +117,53 @@ El panel **Filtrar** tiene **Nombre**, **Código**, **Tipo** y **Estado**. La ba
 
 **Añadir** exige `canAdd` sobre `UnitOfMeasure`; el lápiz abre `/unit-of-measure/edit?id=<id>` solo con `canEdit`. La papelera requiere `canDelete` y `canEdit`; si no se puede editar, la celda muestra `--`. El conmutador de estado también depende de `canEdit`.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir unidad | Añadir | Administrador | `/management/nomenclatures/unit-of-measure/add` |
-| Editar unidad | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/unit-of-measure/edit?id=<id>` |
-| Cambiar estado | Conmutador Estado | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/unit-of-measure/list` |
-| Eliminar unidad | Eliminar (papelera) | Administrador | `/management/nomenclatures/unit-of-measure/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/unit-of-measure/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir unidad</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/unit-of-measure/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar unidad</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/unit-of-measure/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Estado</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar unidad</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/unit-of-measure/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -74,14 +175,59 @@ El panel **Filtrar** tiene **Nombre**, **Código**, **Tipo** y **Estado**. La ba
 
 `UnitOfMeasureFormComponent` atiende `/unit-of-measure/add` y `/unit-of-measure/edit?id=<id>`, con el `id` por parámetro de consulta.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Nombre | Campo de texto | Sí | Marcado con asterisco; el formulario no renderiza mensajes de error junto al campo. |
-| Código | Campo de texto | Sí | Marcado con asterisco; sin mensaje visible. |
-| Símbolo | Campo de texto | Sí | Marcado con asterisco; sin mensaje visible. |
-| Tipo | Selector | Sí | Opciones: Peso, Volumen, Unidad y Longitud. |
-| Factor de conversión | Campo numérico | No | Paso 0.01. |
-| Activo | Conmutador | No | Representa el estado de la unidad. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td>Marcado con asterisco; el formulario no renderiza mensajes de error junto al campo.</td>
+      </tr>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td>Marcado con asterisco; sin mensaje visible.</td>
+      </tr>
+      <tr>
+        <td>Símbolo</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td>Marcado con asterisco; sin mensaje visible.</td>
+      </tr>
+      <tr>
+        <td>Tipo</td>
+        <td>Selector</td>
+        <td>Sí</td>
+        <td>Opciones: Peso, Volumen, Unidad y Longitud.</td>
+      </tr>
+      <tr>
+        <td>Factor de conversión</td>
+        <td>Campo numérico</td>
+        <td>No</td>
+        <td>Paso 0.01.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Representa el estado de la unidad.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar** en alta; **Actualizar** en edición. 
 

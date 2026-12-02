@@ -25,28 +25,110 @@ Panel de entrada a los reportes operativos y de exportación.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Tipo de Reporte | Reporte seleccionado. | No |
-| Rango de fechas de arribo | Período del reporte. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Tipo de Reporte</td>
+        <td>Reporte seleccionado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Rango de fechas de arribo</td>
+        <td>Período del reporte.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Generar | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/days-range` |
-| Exportar Excel | Exportar Excel | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-enabled` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Generar</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/days-range</code></td>
+      </tr>
+      <tr>
+        <td>Exportar Excel</td>
+        <td>Exportar Excel</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-enabled</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Mapa del módulo
 
 Reportes no es una pantalla con controles propios: `/reports` carga `ReportsManagementPage`, un contenedor con `router-outlet` que solo delega en sus rutas hijas. El enrutador declara la ruta vacía (`''`, con `pathMatch: 'full'`) con `redirectTo: 'days-range'`, por lo que abrir `/reports` muestra `/reports/days-range`. El segmento `reports` está concedido por la ACL a Administrador, Especialista, Calidad, Consultor y Logístico; prioridades aduaneras añade además un guard `canMatch` más estricto.
 
-| Grupo | Ruta | Rol requerido | Qué muestra |
-|-------|------|---------------|-------------|
-| Reportes de listado | `/reports/days-range`, `/reports/count-by-status`, `/reports/summary-by-specialist`, `/reports/status-by-specialist` | Administrador, Especialista, Calidad, Consultor o Logístico | `ReportsListComponent`: pestañas de tipo de reporte, filtro **Resumen General** / **Refrigerados (RH)**, **Generar** y **Exportar Excel**. |
-| Monitorización | `/reports/monitoring` | Administrador, Especialista, Calidad, Consultor o Logístico | `MonitoringReportsComponent`: siete condiciones operativas en el panel lateral, indicadores de tiempo por contenedor, **Actualizar** y **Exportar Excel**. |
-| Prioridades aduaneras | `/reports/customs-priorities` | Administrador, Especialista, Logístico o Consultor | `CustomsPrioritiesReportComponent`: cargas en trámite de aduana con filtros, cálculo de estadía, detalle y exportación. El guard `canMatch` excluye a Calidad aunque el ACL del módulo la incluya. |
-| Exportación | `/reports/arrived-enabled` y las variantes de arribos, precios, tendencias y alertas | Administrador, Especialista, Calidad, Consultor o Logístico | `ExportReportsComponent`: una sola pantalla para todas las variantes, con rango de fechas en arribos, selección de columnas y exportación a Excel. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Mapa del módulo</caption>
+  <thead>
+    <tr>
+      <th scope="col">Grupo</th>
+      <th scope="col">Ruta</th>
+      <th scope="col">Rol requerido</th>
+      <th scope="col">Qué muestra</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Reportes de listado</td>
+        <td><code>/reports/days-range</code>, <code>/reports/count-by-status</code>, <code>/reports/summary-by-specialist</code>, <code>/reports/status-by-specialist</code></td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>ReportsListComponent</code>: pestañas de tipo de reporte, filtro <strong>Resumen General</strong> / <strong>Refrigerados (RH)</strong>, <strong>Generar</strong> y <strong>Exportar Excel</strong>.</td>
+      </tr>
+      <tr>
+        <td>Monitorización</td>
+        <td><code>/reports/monitoring</code></td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>MonitoringReportsComponent</code>: siete condiciones operativas en el panel lateral, indicadores de tiempo por contenedor, <strong>Actualizar</strong> y <strong>Exportar Excel</strong>.</td>
+      </tr>
+      <tr>
+        <td>Prioridades aduaneras</td>
+        <td><code>/reports/customs-priorities</code></td>
+        <td>Administrador, Especialista, Logístico o Consultor</td>
+        <td><code>CustomsPrioritiesReportComponent</code>: cargas en trámite de aduana con filtros, cálculo de estadía, detalle y exportación. El guard <code>canMatch</code> excluye a Calidad aunque el ACL del módulo la incluya.</td>
+      </tr>
+      <tr>
+        <td>Exportación</td>
+        <td><code>/reports/arrived-enabled</code> y las variantes de arribos, precios, tendencias y alertas</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>ExportReportsComponent</code>: una sola pantalla para todas las variantes, con rango de fechas en arribos, selección de columnas y exportación a Excel.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ![Reportes de listado — backoffice Agrimpex](/img/screenshots/reportes/index-mapa-listados.png)
 
@@ -58,15 +140,57 @@ Reportes no es una pantalla con controles propios: `/reports` carga `ReportsMana
 
 El panel de **Monitoreo de Contenedores** (`/reports/monitoring`, `MonitoringReportsComponent`) no es una única tabla: el lateral ofrece siete condiciones operativas. Cada una tiene su propio criterio, su indicador de tiempo —**Horas** o **Días** según el reporte—, umbrales de color y una captura propia. Se abren pulsando el botón correspondiente; **24h sin Especialista** queda seleccionada al entrar. Las siete comparten las acciones **Actualizar** y **Exportar Excel** y están disponibles para los roles del segmento `reports`.
 
-| Reporte del panel | Qué sigue | Detalle y captura |
-|-------------------|-----------|-------------------|
-| 24h sin Especialista | Contenedores con más de 24 horas sin asignación de especialista; se mide en horas. | [Ver sección](/docs/reportes/monitorizacion#24h-sin-especialista) |
-| 48h en Trámite Aduana | Contenedores en trámite de aduana por más de 48 horas; se mide en horas. | [Ver sección](/docs/reportes/monitorizacion#48h-en-trámite-aduana) |
-| 25 días sin extraer | Contenedores sin extraer hace más de 25 días; se mide en días. | [Ver sección](/docs/reportes/monitorizacion#25-días-sin-extraer) |
-| Demora en Devolución (15 días) | Contenedores con demora en devolución mayor a 15 días; se mide en días. | [Ver sección](/docs/reportes/monitorizacion#demora-en-devolución-15-días) |
-| Habilitados no liberados | Contenedores habilitados pero no liberados; se mide en días. | [Ver sección](/docs/reportes/monitorizacion#habilitados-no-liberados) |
-| Almacenaje en Terminal | Contenedores en almacenaje en terminal (Mariel/SCU); se mide en días. | [Ver sección](/docs/reportes/monitorizacion#almacenaje-en-terminal) |
-| Habilitados sin extraer 72h | Contenedores habilitados sin extraer en 72 horas; se mide en horas. | [Ver sección](/docs/reportes/monitorizacion#habilitados-sin-extraer-72h) |
+
+<div class="table-wrapper">
+<table>
+  <caption>Mapa del módulo</caption>
+  <thead>
+    <tr>
+      <th scope="col">Reporte del panel</th>
+      <th scope="col">Qué sigue</th>
+      <th scope="col">Detalle y captura</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>24h sin Especialista</td>
+        <td>Contenedores con más de 24 horas sin asignación de especialista; se mide en horas.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#24h-sin-especialista)</td>
+      </tr>
+      <tr>
+        <td>48h en Trámite Aduana</td>
+        <td>Contenedores en trámite de aduana por más de 48 horas; se mide en horas.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#48h-en-trámite-aduana)</td>
+      </tr>
+      <tr>
+        <td>25 días sin extraer</td>
+        <td>Contenedores sin extraer hace más de 25 días; se mide en días.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#25-días-sin-extraer)</td>
+      </tr>
+      <tr>
+        <td>Demora en Devolución (15 días)</td>
+        <td>Contenedores con demora en devolución mayor a 15 días; se mide en días.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#demora-en-devolución-15-días)</td>
+      </tr>
+      <tr>
+        <td>Habilitados no liberados</td>
+        <td>Contenedores habilitados pero no liberados; se mide en días.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#habilitados-no-liberados)</td>
+      </tr>
+      <tr>
+        <td>Almacenaje en Terminal</td>
+        <td>Contenedores en almacenaje en terminal (Mariel/SCU); se mide en días.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#almacenaje-en-terminal)</td>
+      </tr>
+      <tr>
+        <td>Habilitados sin extraer 72h</td>
+        <td>Contenedores habilitados sin extraer en 72 horas; se mide en horas.</td>
+        <td>[Ver sección](/docs/reportes/monitorizacion#habilitados-sin-extraer-72h)</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Los totales y los valores de cada tabla dependen de los datos del entorno y no se presentan como garantizados.
 

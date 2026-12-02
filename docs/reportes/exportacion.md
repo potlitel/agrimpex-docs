@@ -27,49 +27,232 @@ Genera y exporta las variantes de reportes de arribos, precios, alertas y tenden
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Tipo de Reporte | Variante de exportación seleccionada. | Sí |
-| Desde | Fecha inicial del período. | No |
-| Hasta | Fecha final del período. | No |
-| Columnas | Columnas incluidas en la exportación. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Tipo de Reporte</td>
+        <td>Variante de exportación seleccionada.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Desde</td>
+        <td>Fecha inicial del período.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Hasta</td>
+        <td>Fecha final del período.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Columnas</td>
+        <td>Columnas incluidas en la exportación.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Generar | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-enabled` |
-| Exportar Excel | Exportar Excel | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-enabled` |
-| Exportar PDF | Exportar PDF | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-enabled` |
-| Arribos Habilitados | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-enabled` |
-| Arribos por Clientes | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-clients` |
-| Arribos por Proveedores | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-suppliers` |
-| Arribos por Producto | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-product` |
-| Arribos por Tipo de Contenedor | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/arrived-container-type` |
-| Precios por Tipo de Producto | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/price-product-type` |
-| Precios por Origen | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/price-origin` |
-| Precios por Proveedor | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/price-supplier` |
-| Tendencias de Precios | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/price-trends` |
-| Exportar a Excel precita | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/precita` |
-| Alerta 24h sin identificación | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/alert-24h-no-id` |
-| Alerta 24h post arribo | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/alert-24h-post-arrival` |
-| Productos más importados | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/trends-top-products` |
-| Tendencias por Origen | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/trends-origin` |
-| Tendencias por Proveedor | Generar | Administrador, Especialista, Calidad, Consultor o Logístico | `/reports/trends-supplier` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Generar</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-enabled</code></td>
+      </tr>
+      <tr>
+        <td>Exportar Excel</td>
+        <td>Exportar Excel</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-enabled</code></td>
+      </tr>
+      <tr>
+        <td>Exportar PDF</td>
+        <td>Exportar PDF</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-enabled</code></td>
+      </tr>
+      <tr>
+        <td>Arribos Habilitados</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-enabled</code></td>
+      </tr>
+      <tr>
+        <td>Arribos por Clientes</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-clients</code></td>
+      </tr>
+      <tr>
+        <td>Arribos por Proveedores</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-suppliers</code></td>
+      </tr>
+      <tr>
+        <td>Arribos por Producto</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-product</code></td>
+      </tr>
+      <tr>
+        <td>Arribos por Tipo de Contenedor</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/arrived-container-type</code></td>
+      </tr>
+      <tr>
+        <td>Precios por Tipo de Producto</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/price-product-type</code></td>
+      </tr>
+      <tr>
+        <td>Precios por Origen</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/price-origin</code></td>
+      </tr>
+      <tr>
+        <td>Precios por Proveedor</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/price-supplier</code></td>
+      </tr>
+      <tr>
+        <td>Tendencias de Precios</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/price-trends</code></td>
+      </tr>
+      <tr>
+        <td>Exportar a Excel precita</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/precita</code></td>
+      </tr>
+      <tr>
+        <td>Alerta 24h sin identificación</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/alert-24h-no-id</code></td>
+      </tr>
+      <tr>
+        <td>Alerta 24h post arribo</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/alert-24h-post-arrival</code></td>
+      </tr>
+      <tr>
+        <td>Productos más importados</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/trends-top-products</code></td>
+      </tr>
+      <tr>
+        <td>Tendencias por Origen</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/trends-origin</code></td>
+      </tr>
+      <tr>
+        <td>Tendencias por Proveedor</td>
+        <td>Generar</td>
+        <td>Administrador, Especialista, Calidad, Consultor o Logístico</td>
+        <td><code>/reports/trends-supplier</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Variantes de exportación
 
 Las variantes no son páginas independientes: cada ruta declarada en el enrutador de Reportes carga el mismo `ExportReportsComponent`, que toma la variante del último segmento de la URL. La navegación lateral permite pasar de unas a otras —**Arribos**, **Precios**, **Tendencias** y las alertas— sin cambiar de componente. Todas están disponibles para **Administrador, Especialista, Calidad, Consultor o Logístico** según la ACL del segmento `reports`.
 
-| Familia | Variantes y rutas | Columnas de la tabla | Rango de fechas |
-|---------|-------------------|----------------------|-----------------|
-| Arribos | Arribos Habilitados (`/reports/arrived-enabled`), por Clientes (`/reports/arrived-clients`), por Proveedores (`/reports/arrived-suppliers`), por Producto (`/reports/arrived-product`) y por Tipo de Contenedor (`/reports/arrived-container-type`) | Dimensión elegida (Fecha de arribo, Cliente, Proveedor, Producto o Tipo de contenedor) y **Cantidad**. | Obligatorio: **Desde** y **Hasta**; si falta alguna o `Desde` es posterior a `Hasta`, el componente muestra un aviso y no genera. |
-| Precios | Precios por Tipo de Producto (`/reports/price-product-type`), por Origen (`/reports/price-origin`), por Proveedor (`/reports/price-supplier`) y Tendencias de Precios (`/reports/price-trends`) | Dimensión (Tipo de producto, Origen, Proveedor o Período), **Cantidad de ítems**, **Precio promedio** y **Total** (opcional). | No se exige. |
-| Precita | Exportar a Excel precita (`/reports/precita`) | **Contenedor**, **BL**, **No. Manifiesto** (opcional) y **Días**. | No se exige. |
-| Alertas | Alerta 24h sin identificación (`/reports/alert-24h-no-id`) y Alerta 24h post arribo (`/reports/alert-24h-post-arrival`) | **Contenedor**, **BL**, **No. Manifiesto** (opcional) y **Días**; en la alerta post arribo también **Horas**. | No se exige. |
-| Tendencias | Productos más importados (`/reports/trends-top-products`), Tendencias por Origen (`/reports/trends-origin`) y Tendencias por Proveedor (`/reports/trends-supplier`) | **Posición**, dimensión (Producto, Origen o Proveedor) y valor (**Cantidad importada** o **Cantidad**). | No se exige. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Variantes de exportación</caption>
+  <thead>
+    <tr>
+      <th scope="col">Familia</th>
+      <th scope="col">Variantes y rutas</th>
+      <th scope="col">Columnas de la tabla</th>
+      <th scope="col">Rango de fechas</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Arribos</td>
+        <td>Arribos Habilitados (<code>/reports/arrived-enabled</code>), por Clientes (<code>/reports/arrived-clients</code>), por Proveedores (<code>/reports/arrived-suppliers</code>), por Producto (<code>/reports/arrived-product</code>) y por Tipo de Contenedor (<code>/reports/arrived-container-type</code>)</td>
+        <td>Dimensión elegida (Fecha de arribo, Cliente, Proveedor, Producto o Tipo de contenedor) y <strong>Cantidad</strong>.</td>
+        <td>Obligatorio: <strong>Desde</strong> y <strong>Hasta</strong>; si falta alguna o <code>Desde</code> es posterior a <code>Hasta</code>, el componente muestra un aviso y no genera.</td>
+      </tr>
+      <tr>
+        <td>Precios</td>
+        <td>Precios por Tipo de Producto (<code>/reports/price-product-type</code>), por Origen (<code>/reports/price-origin</code>), por Proveedor (<code>/reports/price-supplier</code>) y Tendencias de Precios (<code>/reports/price-trends</code>)</td>
+        <td>Dimensión (Tipo de producto, Origen, Proveedor o Período), <strong>Cantidad de ítems</strong>, <strong>Precio promedio</strong> y <strong>Total</strong> (opcional).</td>
+        <td>No se exige.</td>
+      </tr>
+      <tr>
+        <td>Precita</td>
+        <td>Exportar a Excel precita (<code>/reports/precita</code>)</td>
+        <td><strong>Contenedor</strong>, <strong>BL</strong>, <strong>No. Manifiesto</strong> (opcional) y <strong>Días</strong>.</td>
+        <td>No se exige.</td>
+      </tr>
+      <tr>
+        <td>Alertas</td>
+        <td>Alerta 24h sin identificación (<code>/reports/alert-24h-no-id</code>) y Alerta 24h post arribo (<code>/reports/alert-24h-post-arrival</code>)</td>
+        <td><strong>Contenedor</strong>, <strong>BL</strong>, <strong>No. Manifiesto</strong> (opcional) y <strong>Días</strong>; en la alerta post arribo también <strong>Horas</strong>.</td>
+        <td>No se exige.</td>
+      </tr>
+      <tr>
+        <td>Tendencias</td>
+        <td>Productos más importados (<code>/reports/trends-top-products</code>), Tendencias por Origen (<code>/reports/trends-origin</code>) y Tendencias por Proveedor (<code>/reports/trends-supplier</code>)</td>
+        <td><strong>Posición</strong>, dimensión (Producto, Origen o Proveedor) y valor (<strong>Cantidad importada</strong> o <strong>Cantidad</strong>).</td>
+        <td>No se exige.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 El botón **Generar** consulta los contenedores y calcula la variante activa; una vez generada aparece **Cancelar** y se habilita **Exportar Excel**, que abre el diálogo **Exportar Reporte**. En ese diálogo se eligen las columnas: los campos marcados como obligatorios (`*`) no se pueden desmarcar y se requieren al menos dos. El formato producido por el componente es Excel (XLSX), con las columnas seleccionadas y un nombre base derivado de la variante; la tabla de acciones publicada registra además **Exportar PDF**, pero en la pantalla vigente el único botón de exportación del componente es **Exportar Excel**. No se garantiza un archivo ni un contenido concreto: las filas y los totales dependen de los datos del entorno.
 

@@ -25,19 +25,75 @@ Lista los contenedores en tránsito y permite gestionar sus documentos de embarq
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contenedor | Identificador del contenedor. | No |
-| No. BL | Número de conocimiento de embarque. | No |
-| Estado | Estado de tránsito. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. BL</td>
+        <td>Número de conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado de tránsito.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/navigating-containers/list` |
-| Añadir documento de embarque | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/navigating-containers/add-shipping-documents` |
-| Editar documento de embarque | Editar | Administrador, Especialista, Logístico o Calidad | `/logistic/navigating-containers/edit-shipping-documents` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/navigating-containers/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir documento de embarque</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/navigating-containers/add-shipping-documents</code></td>
+      </tr>
+      <tr>
+        <td>Editar documento de embarque</td>
+        <td>Editar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/navigating-containers/edit-shipping-documents</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Control y trazabilidad
 

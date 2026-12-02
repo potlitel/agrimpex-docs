@@ -1,11 +1,115 @@
 .features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+  padding: 4.5rem 0;
+  background-color: var(--ifm-color-emphasis-100, #f8fafc);
+  border-top: 1px solid var(--ifm-color-emphasis-200, #e2e8f0);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200, #e2e8f0);
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+:global([data-theme='dark']) .features {
+  background-color: #111c31;
+  border-color: #1e293b;
+}
+
+.header {
+  max-width: 680px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header p {
+  margin-top: 0.75rem;
+  color: var(--ifm-color-emphasis-700, #4b5563);
+  font-size: 1rem;
+}
+
+:global([data-theme='dark']) .header p {
+  color: #cbd5e1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  padding: 1.6rem 1.35rem;
+  border: 1px solid var(--ifm-color-emphasis-300, #e2e8f0);
+  border-radius: 14px;
+  background-color: var(--ifm-background-surface-color, #ffffff);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.feature:hover {
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+  transform: translateY(-3px);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: #ffffff;
+}
+
+.tag {
+  display: block;
+  margin-top: 1.1rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.feature h3 {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1rem;
+}
+
+.feature p {
+  margin-bottom: 0;
+  color: var(--ifm-color-emphasis-700, #4b5563);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+:global([data-theme='dark']) .feature p {
+  color: #cbd5e1;
+}
+
+@media screen and (max-width: 996px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .features {
+    padding: 3rem 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature {
+    transition: none;
+  }
 }

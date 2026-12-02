@@ -27,26 +27,110 @@ Configura los parámetros generales y las preferencias de notificación del usua
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Código NIT | Identificador fiscal de la empresa. | No |
-| Nombre | Nombre de la empresa. | No |
-| Dirección | Dirección de la empresa. | No |
-| Cuenta MN | Cuenta bancaria en moneda nacional. | No |
-| Cuenta MLC | Cuenta bancaria en MLC. | No |
-| Tasa de conversión MLC | Tasa aplicada a conversiones. | No |
-| Logotipo | Imagen corporativa. | No |
-| Preferencias de notificaciones | Tipos, umbrales y frecuencia de sondeo. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Código NIT</td>
+        <td>Identificador fiscal de la empresa.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre de la empresa.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Dirección</td>
+        <td>Dirección de la empresa.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Cuenta MN</td>
+        <td>Cuenta bancaria en moneda nacional.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Cuenta MLC</td>
+        <td>Cuenta bancaria en MLC.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Tasa de conversión MLC</td>
+        <td>Tasa aplicada a conversiones.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Logotipo</td>
+        <td>Imagen corporativa.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Preferencias de notificaciones</td>
+        <td>Tipos, umbrales y frecuencia de sondeo.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Guardar | Guardar | Todo usuario autenticado | `/settings/form` |
-| Guardar preferencias | Guardar preferencias | Todo usuario autenticado | `/settings/form?tab=notifications` |
-| Cancelar | Cancelar | Todo usuario autenticado | `/settings/form` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/settings/form</code></td>
+      </tr>
+      <tr>
+        <td>Guardar preferencias</td>
+        <td>Guardar preferencias</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/settings/form?tab=notifications</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/settings/form</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Pestañas y preferencias
 
@@ -163,18 +247,72 @@ La tarjeta se titula **Preferencias de notificaciones** y se describe así: «Co
 
 La vista muestra el texto de ayuda «Active solo los eventos que desea recibir.» y una rejilla de dos columnas con diez casillas. Cada fila contiene la etiqueta del tipo, su descripción completa y, cuando corresponde, un icono de candado con el motivo por el que no se puede modificar. Las filas bloqueadas no obligatorias se muestran atenuadas; las obligatorias permanecen activas aunque su valor no se pueda cambiar. Los cambios son locales hasta que se pulsa **Guardar preferencias**: no hay indicador de cambios pendientes y el botón está habilitado aunque no se haya tocado ninguna casilla.
 
-| Código | Etiqueta visible | Descripción |
-|--------|------------------|-------------|
-| `BL_SIN_ESPECIALISTA` | BL sin especialista asignado | Se genera cuando un BL está cargado en el sistema sin un especialista de calidad asignado, impidiendo continuar la gestión de la importación. |
-| `CONTENEDOR_HABILITADO_SIN_OE` | Contenedor habilitado sin Orden de Entrega | Se genera cuando el contenedor ya está habilitado por Aduana (autorizado para mover) pero aún no tiene una Orden de Entrega que permita su extracción. |
-| `CONTENEDOR_LISTO_DESADUANE` | Contenedor listo para Desaduane | Se genera cuando el contenedor alcanza el estado de listo y debe iniciarse su proceso de Desaduane (despacho aduanero). |
-| `CONTENEDOR_PENDIENTE_PRELIBERACION` | Preliberación de calidad pendiente | Se genera cuando el contenedor tiene pendiente la preliberación de calidad y debe aprobarse antes de continuar. |
-| `CONTENEDOR_RETRASO_EXTRACCION_72H` | Retraso de extracción (> 72h) | Se genera cuando la extracción del contenedor supera el umbral configurado de retraso (por defecto 72 horas). |
-| `PRORROGA_POR_VENCER` | Prórroga por vencer | Se genera cuando una prórroga autorizada está por vencer dentro del plazo configurado de aviso (por defecto 5 días). |
-| `CONTENEDOR_PRECITA_SIN_AVANCE` | Precita/Transferido sin avance | Se genera cuando un contenedor en estado Precita/Transferido no refleja avance dentro del período configurado (por defecto 7 días), alertando de una posible gestión estancada. |
-| `IMPORTACION_COMPLETADA` | Importación completada | Se genera cuando el proceso de importación del contenedor finalizó exitosamente con su extracción. |
-| `CONTENEDOR_EXTRAIDO_SINTETICO` | Extracción sintética por reconciliación | Se genera cuando la reconciliación del parte diario detecta contenedores que estaban en el patio y ya no aparecen, y les crea una extracción sintética para regularizar la salida. |
-| `PARTE_ORIGEN_PROCESADO` | Parte diario procesado | Se genera cuando el ciclo de Origen del Parte Diario termina (éxito o con errores) y su resumen queda disponible en la campana. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Contenido y control</caption>
+  <thead>
+    <tr>
+      <th scope="col">Código</th>
+      <th scope="col">Etiqueta visible</th>
+      <th scope="col">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td><code>BL_SIN_ESPECIALISTA</code></td>
+        <td>BL sin especialista asignado</td>
+        <td>Se genera cuando un BL está cargado en el sistema sin un especialista de calidad asignado, impidiendo continuar la gestión de la importación.</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_HABILITADO_SIN_OE</code></td>
+        <td>Contenedor habilitado sin Orden de Entrega</td>
+        <td>Se genera cuando el contenedor ya está habilitado por Aduana (autorizado para mover) pero aún no tiene una Orden de Entrega que permita su extracción.</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_LISTO_DESADUANE</code></td>
+        <td>Contenedor listo para Desaduane</td>
+        <td>Se genera cuando el contenedor alcanza el estado de listo y debe iniciarse su proceso de Desaduane (despacho aduanero).</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_PENDIENTE_PRELIBERACION</code></td>
+        <td>Preliberación de calidad pendiente</td>
+        <td>Se genera cuando el contenedor tiene pendiente la preliberación de calidad y debe aprobarse antes de continuar.</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_RETRASO_EXTRACCION_72H</code></td>
+        <td>Retraso de extracción (&gt; 72h)</td>
+        <td>Se genera cuando la extracción del contenedor supera el umbral configurado de retraso (por defecto 72 horas).</td>
+      </tr>
+      <tr>
+        <td><code>PRORROGA_POR_VENCER</code></td>
+        <td>Prórroga por vencer</td>
+        <td>Se genera cuando una prórroga autorizada está por vencer dentro del plazo configurado de aviso (por defecto 5 días).</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_PRECITA_SIN_AVANCE</code></td>
+        <td>Precita/Transferido sin avance</td>
+        <td>Se genera cuando un contenedor en estado Precita/Transferido no refleja avance dentro del período configurado (por defecto 7 días), alertando de una posible gestión estancada.</td>
+      </tr>
+      <tr>
+        <td><code>IMPORTACION_COMPLETADA</code></td>
+        <td>Importación completada</td>
+        <td>Se genera cuando el proceso de importación del contenedor finalizó exitosamente con su extracción.</td>
+      </tr>
+      <tr>
+        <td><code>CONTENEDOR_EXTRAIDO_SINTETICO</code></td>
+        <td>Extracción sintética por reconciliación</td>
+        <td>Se genera cuando la reconciliación del parte diario detecta contenedores que estaban en el patio y ya no aparecen, y les crea una extracción sintética para regularizar la salida.</td>
+      </tr>
+      <tr>
+        <td><code>PARTE_ORIGEN_PROCESADO</code></td>
+        <td>Parte diario procesado</td>
+        <td>Se genera cuando el ciclo de Origen del Parte Diario termina (éxito o con errores) y su resumen queda disponible en la campana.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 El texto `> 72h` de la quinta etiqueta es fijo: aunque el administrador cambie el umbral de extracción, la etiqueta visible no se actualiza.
 
@@ -231,16 +369,53 @@ El primer fieldset repite la ayuda «Active solo los eventos que desea recibir.�
 
 La ayuda indica: «Seleccione uno o más roles que recibirán cada tipo. Si un tipo queda sin asignar, se usará su rol por defecto.». Hay un selector múltiple por tipo con los ocho roles disponibles, el botón **Seleccionar todos** y el placeholder «Sin asignar (rol por defecto)».
 
-| Código del rol | Etiqueta visible |
-|----------------|------------------|
-| `ROLE_USER` | Usuario |
-| `ROLE_ADMIN` | Administrador |
-| `ROLE_ESPECIALISTA` | Especialista |
-| `ROLE_CONSULTOR` | Consultor |
-| `ROLE_GERENTE_COMEX` | Gerente de Comex |
-| `ROLE_ESPECIALISTA_PRINCIPAL` | Especialista Principal |
-| `ROLE_CALIDAD` | Calidad |
-| `ROLE_LOGISTICO` | Logístico |
+
+<div class="table-wrapper">
+<table>
+  <caption>Roles destinatarios por tipo</caption>
+  <thead>
+    <tr>
+      <th scope="col">Código del rol</th>
+      <th scope="col">Etiqueta visible</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td><code>ROLE_USER</code></td>
+        <td>Usuario</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_ADMIN</code></td>
+        <td>Administrador</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_ESPECIALISTA</code></td>
+        <td>Especialista</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_CONSULTOR</code></td>
+        <td>Consultor</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_GERENTE_COMEX</code></td>
+        <td>Gerente de Comex</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_ESPECIALISTA_PRINCIPAL</code></td>
+        <td>Especialista Principal</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_CALIDAD</code></td>
+        <td>Calidad</td>
+      </tr>
+      <tr>
+        <td><code>ROLE_LOGISTICO</code></td>
+        <td>Logístico</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Los roles por defecto son: **Gerente de Comex** para `BL_SIN_ESPECIALISTA`; **Calidad** para `CONTENEDOR_PENDIENTE_PRELIBERACION`; **Logístico** para los ocho tipos operativos restantes; y ninguno para `PARTE_ORIGEN_PROCESADO`. Cuando no hay asignación explícita se muestra «Rol por defecto: …» con los roles traducidos; si el tipo no tiene default se muestra «Sin rol por defecto: visible para todos los usuarios.».
 
@@ -262,12 +437,47 @@ Los roles por defecto son: **Gerente de Comex** para `BL_SIN_ESPECIALISTA`; **Ca
 
 El tercer fieldset contiene cuatro campos numéricos obligatorios y una casilla adicional.
 
-| Campo | Valor inicial | Mínimo | Efecto |
-|-------|---------------|--------|--------|
-| Días de retraso para alerta de extracción | 3 | 0 | Controla `CONTENEDOR_RETRASO_EXTRACCION_72H`; el valor se convierte a horas (`días × 24`) para la alerta. |
-| Días de antelación para prórroga por vencer | 5 | 0 | Controla `PRORROGA_POR_VENCER` con el plazo de aviso configurado. |
-| Días sin avance (Precita/Transferido) | 7 | 0 | Controla `CONTENEDOR_PRECITA_SIN_AVANCE`. |
-| Frecuencia de sondeo (segundos) | 60 | 10 | Se envía como `pollingSeconds`, pero hoy no altera la campana, que sigue sondeando cada 60 segundos. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Umbrales de alerta</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Valor inicial</th>
+      <th scope="col">Mínimo</th>
+      <th scope="col">Efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Días de retraso para alerta de extracción</td>
+        <td>3</td>
+        <td>0</td>
+        <td>Controla <code>CONTENEDOR_RETRASO_EXTRACCION_72H</code>; el valor se convierte a horas (<code>días × 24</code>) para la alerta.</td>
+      </tr>
+      <tr>
+        <td>Días de antelación para prórroga por vencer</td>
+        <td>5</td>
+        <td>0</td>
+        <td>Controla <code>PRORROGA_POR_VENCER</code> con el plazo de aviso configurado.</td>
+      </tr>
+      <tr>
+        <td>Días sin avance (Precita/Transferido)</td>
+        <td>7</td>
+        <td>0</td>
+        <td>Controla <code>CONTENEDOR_PRECITA_SIN_AVANCE</code>.</td>
+      </tr>
+      <tr>
+        <td>Frecuencia de sondeo (segundos)</td>
+        <td>60</td>
+        <td>10</td>
+        <td>Se envía como <code>pollingSeconds</code>, pero hoy no altera la campana, que sigue sondeando cada 60 segundos.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Enviar también por correo** se envía en la configuración global como `emailByType`, pero el backend vigente no lo aplica: no genera envíos adicionales. Ninguno de estos campos muestra mensajes de validación en línea; un valor fuera de rango simplemente impide guardar.
 

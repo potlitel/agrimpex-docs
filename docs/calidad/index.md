@@ -27,17 +27,64 @@ Panel canónico de permisos de importación y preliberaciones de calidad.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contenedor | Identificador del contenedor. | No |
-| Estado | Estado del permiso o preliberación. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor</td>
+        <td>Identificador del contenedor.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado del permiso o preliberación.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Ir a permisos | Acceder | Administrador, Especialista, Calidad o Consultor | `/calidad/import-permits/cenasa/list` |
-| Ir a preliberaciones | Acceder | Administrador, Especialista, Calidad o Consultor | `/calidad/preliberations/health/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Ir a permisos</td>
+        <td>Acceder</td>
+        <td>Administrador, Especialista, Calidad o Consultor</td>
+        <td><code>/calidad/import-permits/cenasa/list</code></td>
+      </tr>
+      <tr>
+        <td>Ir a preliberaciones</td>
+        <td>Acceder</td>
+        <td>Administrador, Especialista, Calidad o Consultor</td>
+        <td><code>/calidad/preliberations/health/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Interpretación del panel

@@ -25,15 +25,53 @@ Datos de contacto para soporte del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Correo electrónico | Canal de contacto. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Correo electrónico</td>
+        <td>Canal de contacto.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Contactar | Enviar email | Público (sin autenticación) | `/contact` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contactar</td>
+        <td>Enviar email</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/contact</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Contenido y acceso

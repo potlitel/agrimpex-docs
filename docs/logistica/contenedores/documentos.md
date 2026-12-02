@@ -25,19 +25,75 @@ Lista los documentos de embarque asociados a contenedores y expedientes BL/AWB.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| No. BL | Número de conocimiento de embarque. | No |
-| No. Manifiesto | Número de manifiesto. | No |
-| No. DM | Número de declaración de mercancías. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. BL</td>
+        <td>Número de conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. Manifiesto</td>
+        <td>Número de manifiesto.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. DM</td>
+        <td>Número de declaración de mercancías.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/shipping-documents/list` |
-| Recargar | Recargar | Administrador, Especialista, Consultor o Logístico | `/logistic/shipping-documents/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/shipping-documents/list/add` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/shipping-documents/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/shipping-documents/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/shipping-documents/list/add</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

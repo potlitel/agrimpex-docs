@@ -27,18 +27,69 @@ Gestiona el nomenclador oferta del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de oferta. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de oferta.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/oferta/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/oferta/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/oferta/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/oferta/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -54,10 +105,35 @@ El panel **Filtrar** ofrece siete criterios: **No. Oferta**, **No. Compra**, **P
 
 La única acción por fila es el ojo, que despliega el detalle en una hoja lateral con **Cerrar**; también están el indicador de sincronización y **Generar Excel (.xlsx)**. El enrutador no registra formularios: `/oferta/list` es el único destino posible.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Consultar detalle | Ver (ojo) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/oferta/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/oferta/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Consultar detalle</td>
+        <td>Ver (ojo)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/oferta/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/oferta/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 

@@ -25,28 +25,104 @@ Valida el código recibido por correo y guarda una contraseña nueva.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Código | Código de verificación recibido por correo. | Sí |
-| Nueva contraseña | Contraseña nueva de la cuenta. | Sí |
-| Confirmar contraseña | Repetición de la contraseña nueva. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Código de verificación recibido por correo.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Nueva contraseña</td>
+        <td>Contraseña nueva de la cuenta.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Confirmar contraseña</td>
+        <td>Repetición de la contraseña nueva.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Guardar contraseña | Aceptar | Público (sin autenticación) | `/auth/new-password` |
-| Volver | Volver | Público (sin autenticación) | `/auth/forgot-password` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Guardar contraseña</td>
+        <td>Aceptar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/new-password</code></td>
+      </tr>
+      <tr>
+        <td>Volver</td>
+        <td>Volver</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/forgot-password</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Formulario de nueva contraseña
 
 La vista `/auth/new-password` pide el código recibido y la clave nueva. El código se introduce en cuatro casillas de un solo dígito: solo aceptan números, avanzan el foco automáticamente al completarse y las cuatro son obligatorias. Bajo el título «Crea tu nueva contraseña» se sitúan dos campos de contraseña:
 
-| Campo | Contenido | Obligatorio | Validación |
-|-------|-----------|-------------|------------|
-| Nueva contraseña | Clave que sustituirá a la anterior. | Sí | Al menos 10 caracteres, con mayúscula, minúscula, número y carácter especial. |
-| Confirmar contraseña | Repetición de la clave nueva. | Sí | Misma complejidad y coincidencia exacta con la clave nueva. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario de nueva contraseña</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Contenido</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nueva contraseña</td>
+        <td>Clave que sustituirá a la anterior.</td>
+        <td>Sí</td>
+        <td>Al menos 10 caracteres, con mayúscula, minúscula, número y carácter especial.</td>
+      </tr>
+      <tr>
+        <td>Confirmar contraseña</td>
+        <td>Repetición de la clave nueva.</td>
+        <td>Sí</td>
+        <td>Misma complejidad y coincidencia exacta con la clave nueva.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Los mensajes observables son «Campo obligatorio.», «La contraseña debe contener al menos una letra mayúscula, una letra minúscula, un número, un carácter especial y no menos de 10 caracteres.» y «Las contraseñas no coinciden.». El botón **Aceptar** envía el formulario y entra en estado de carga mientras espera la respuesta; la flecha de la cabecera regresa a `/auth/forgot-password`.
 

@@ -25,21 +25,86 @@ Crea o edita un flete aéreo con el mismo formulario.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| No. Factura | Dato del formulario. | Sí |
-| Naviera | Dato del formulario. | Sí |
-| Productos | Dato del formulario. | Sí |
-| Estado | Dato del formulario. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. Factura</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Naviera</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Productos</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Crear | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/add` |
-| Editar | Editar | Administrador, Especialista, Logístico o Calidad | `/logistic/airs-freights/edit` |
-| Guardar | Guardar | Administrador, Especialista, Logístico o Calidad | `Formulario actual` |
-| Cancelar | Cancelar | Administrador, Especialista, Logístico o Calidad | `Listado del módulo` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Crear</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar</td>
+        <td>Editar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/airs-freights/edit</code></td>
+      </tr>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Formulario actual</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Listado del módulo</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

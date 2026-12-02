@@ -27,20 +27,81 @@ Gestiona el nomenclador origen de producto del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de origen de producto. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de origen de producto.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/product-origin/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/product-origin/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/product-origin/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/product-origin/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/product-origin/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/product-origin/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/product-origin/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/product-origin/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,12 +117,47 @@ El panel **Filtrar** incluye **Código** y **Nombre**, dos campos de texto. No h
 
 **Añadir**, el lápiz y la papelera están sujetos a `canAdd`, `canEdit` y `canDelete` sobre `OrigenProducto`; el conmutador de **Activo** cambia el estado y la edición navega a `/product-origin/edit?id=<id>`. Los datos de este nomenclador provienen de un repositorio de pruebas en el frontend.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir origen | Añadir | Administrador | `/management/nomenclatures/product-origin/add` |
-| Editar origen | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/product-origin/edit?id=<id>` |
-| Eliminar origen | Eliminar (papelera) | Administrador | `/management/nomenclatures/product-origin/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/product-origin/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir origen</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/product-origin/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar origen</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/product-origin/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar origen</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/product-origin/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/product-origin/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -73,12 +169,47 @@ El panel **Filtrar** incluye **Código** y **Nombre**, dos campos de texto. No h
 
 `ProductOriginFormComponent` se usa tanto en `/product-origin/add` como en `/product-origin/edit?id=<id>`; la edición localiza el registro por el parámetro `id`.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Código | Campo de texto | Sí | `required` y longitud máxima 5; «Campo obligatorio.». |
-| Nombre | Campo de texto | Sí | `required` y longitud máxima 100; «Campo obligatorio.». |
-| País | Campo de texto libre | No | Longitud máxima 100: no es un selector, se escribe el nombre del país. |
-| Activo | Conmutador | No | Representa el estado del origen. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 5; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 100; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>País</td>
+        <td>Campo de texto libre</td>
+        <td>No</td>
+        <td>Longitud máxima 100: no es un selector, se escribe el nombre del país.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Representa el estado del origen.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar**. 
 

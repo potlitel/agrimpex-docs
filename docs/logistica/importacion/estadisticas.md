@@ -25,18 +25,69 @@ Dashboard con indicadores agregados del proceso de importación.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Cant. Contenedores | Total de contenedores considerados. | No |
-| Estado | Estado logístico agrupado. | No |
-| Días | Rango de días analizado. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Cant. Contenedores</td>
+        <td>Total de contenedores considerados.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Estado logístico agrupado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Días</td>
+        <td>Rango de días analizado.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Consultor o Logístico | `/logistic/import/stats` |
-| Recargar | Recargar | Administrador, Especialista, Consultor o Logístico | `/logistic/import/stats` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/import/stats</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador, Especialista, Consultor o Logístico</td>
+        <td><code>/logistic/import/stats</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Interpretación del panel
 

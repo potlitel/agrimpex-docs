@@ -25,29 +25,111 @@ Contenedor de las pantallas públicas de acceso y recuperación de clave.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Correo electrónico | Dato de acceso al sistema. | No |
-| Contraseña | Dato de acceso al sistema. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Correo electrónico</td>
+        <td>Dato de acceso al sistema.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Contraseña</td>
+        <td>Dato de acceso al sistema.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Acceder | Acceder | Público (sin autenticación) | `/auth/login` |
-| Recuperar clave | Continuar | Público (sin autenticación) | `/auth/forgot-password` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Acceder</td>
+        <td>Acceder</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/login</code></td>
+      </tr>
+      <tr>
+        <td>Recuperar clave</td>
+        <td>Continuar</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/auth/forgot-password</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Recorrido del acceso
 
 El módulo se organiza alrededor de un contenedor público (`/auth`) que envuelve tres formularios. El enrutador declara las rutas `login`, `forgot-password` y `new-password`; tanto la ruta vacía como cualquier dirección no reconocida redirigen a `/auth/login`. Las cuatro vistas son públicas: no piden sesión ni rol para mostrarse.
 
-| Vista | Ruta pública | Función | Transición siguiente |
-|-------|--------------|---------|----------------------|
-| Contenedor de acceso | `/auth` | Presenta el marco común: ilustración lateral, área del formulario y pie con enlace legal. | Redirige a `/auth/login`. |
-| Inicio de sesión | `/auth/login` | Valida correo y contraseña y abre la sesión. | «Recuperala aquí» → `/auth/forgot-password`; con sesión válida, al inicio. |
-| Recuperar contraseña | `/auth/forgot-password` | Solicita el código de restablecimiento. | **Continuar** → `/auth/new-password`; **Cancelar** → `/auth/login`. |
-| Nueva contraseña | `/auth/new-password` | Valida el código y guarda la clave nueva. | Tras el éxito → `/auth/login`; la flecha → `/auth/forgot-password`. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Recorrido del acceso</caption>
+  <thead>
+    <tr>
+      <th scope="col">Vista</th>
+      <th scope="col">Ruta pública</th>
+      <th scope="col">Función</th>
+      <th scope="col">Transición siguiente</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contenedor de acceso</td>
+        <td><code>/auth</code></td>
+        <td>Presenta el marco común: ilustración lateral, área del formulario y pie con enlace legal.</td>
+        <td>Redirige a <code>/auth/login</code>.</td>
+      </tr>
+      <tr>
+        <td>Inicio de sesión</td>
+        <td><code>/auth/login</code></td>
+        <td>Valida correo y contraseña y abre la sesión.</td>
+        <td>«Recuperala aquí» → <code>/auth/forgot-password</code>; con sesión válida, al inicio.</td>
+      </tr>
+      <tr>
+        <td>Recuperar contraseña</td>
+        <td><code>/auth/forgot-password</code></td>
+        <td>Solicita el código de restablecimiento.</td>
+        <td><strong>Continuar</strong> → <code>/auth/new-password</code>; <strong>Cancelar</strong> → <code>/auth/login</code>.</td>
+      </tr>
+      <tr>
+        <td>Nueva contraseña</td>
+        <td><code>/auth/new-password</code></td>
+        <td>Valida el código y guarda la clave nueva.</td>
+        <td>Tras el éxito → <code>/auth/login</code>; la flecha → <code>/auth/forgot-password</code>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ![Autenticación — formulario de inicio de sesión del recorrido público](/img/screenshots/autenticacion/index-recorrido-login.png)
 

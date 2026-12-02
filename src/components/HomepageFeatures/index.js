@@ -1,61 +1,60 @@
-import clsx from 'clsx';
 import Heading from '@theme/Heading';
+import LucideIcon from '@site/src/components/icons/LucideIcon';
 import styles from './styles.module.css';
 
-const FeatureList = [
+const FEATURES = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
-      </>
-    ),
+    icon: 'Search',
+    title: 'Búsqueda instantánea',
+    description:
+      'Abre el palette con Ctrl/Cmd+K o desde la cabecera y salta a cualquier página del manual.',
+    tag: 'Teclado',
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
-      </>
-    ),
+    icon: 'BookOpen',
+    title: '113 pantallas',
+    description:
+      'Cada módulo incluye capturas reales, rutas y acciones para que sepas dónde estar.',
+    tag: 'Cobertura',
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
-    description: (
-      <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
-      </>
-    ),
+    icon: 'Settings2',
+    title: 'Claro y oscuro',
+    description:
+      'La misma lectura cómoda en ambos temas, con contraste reforzado en tablas y código.',
+    tag: 'Temas',
+  },
+  {
+    icon: 'Shield',
+    title: 'Sin servicios externos',
+    description:
+      'Índice local y SVG inline: el manual funciona sin Algolia ni dependencias adicionales.',
+    tag: 'Ligero',
   },
 ];
-
-function Feature({Svg, title, description}) {
-  return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function HomepageFeatures() {
   return (
     <section className={styles.features}>
       <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+        <div className={styles.header}>
+          <span className={styles.kicker}>Pensado para el día a día</span>
+          <Heading as="h2">Pequeños detalles, gran diferencia</Heading>
+          <p>
+            Una documentación que se navega tan rápido como el sistema que
+            explica.
+          </p>
+        </div>
+        <div className={styles.grid}>
+          {FEATURES.map((feature) => (
+            <article className={styles.feature} key={feature.title}>
+              <div className={styles.icon}>
+                <LucideIcon name={feature.icon} size={20} />
+              </div>
+              <span className={styles.tag}>{feature.tag}</span>
+              <Heading as="h3">{feature.title}</Heading>
+              <p>{feature.description}</p>
+            </article>
           ))}
         </div>
       </div>

@@ -25,28 +25,105 @@ status: vigente
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Nombre | Nombre del nomenclador. | No |
-| Descripción | Uso del nomenclador. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del nomenclador.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Descripción</td>
+        <td>Uso del nomenclador.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures` |
-| Seleccionar | Seleccionar | Administrador o Especialista | `/management/nomenclatures` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures</code></td>
+      </tr>
+      <tr>
+        <td>Seleccionar</td>
+        <td>Seleccionar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Mapa del módulo
 
 `NomenclaturesComponent` es un contenedor con un único `router-outlet` montado en `/management/nomenclatures`. La entrada está protegida por `AccessGuardCanMatchFn`, que exige el segmento `nomenclatures`: lo tienen **Administrador** y **Especialista**; ningún otro rol puede abrir el módulo. El enrutador reparte los 33 nomencladores en cuatro grupos y, en cada uno, la ruta raíz (`/management/nomenclatures/<segmento>`) declara `{ path: '', redirectTo: 'list', pathMatch: 'full' }`, por lo que abrir la raíz del nomenclador muestra siempre su listado. La raíz del módulo, en cambio, redirige a `province`; ese grupo no está incluido en `NomenclaturesRoutes` y la ruta comodín devuelve a `nomenclatures`, de modo que la dirección base queda en un contenedor vacío: para trabajar hay que entrar en un `/list` concreto o elegir la opción del menú lateral.
 
-| Grupo | Ruta de entrada | Rol y alcance |
-|-------|-----------------|---------------|
-| Básicos y de estado (12) | `/management/nomenclatures/currency/list` y análogos | Consulta: Administrador o Especialista. Escritura: Administrador; Especialista puede actualizar operador, planta y estados del contenedor. |
-| Logísticos (6) | `/management/nomenclatures/port/list` y análogos | Consulta: Administrador o Especialista. Alta, edición y eliminación: Administrador; Especialista solo con permiso de actualización del recurso. |
-| Comerciales (6) | `/management/nomenclatures/contract/list` y análogos | Consulta: Administrador o Especialista. Solo se registra `list`: no hay alta ni edición. |
-| De apoyo (9) | `/management/nomenclatures/airport/list` y análogos | Consulta: Administrador o Especialista. Escritura: Administrador en los nomencladores con formulario; `solicitud-compra` es de solo lectura. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Mapa del módulo</caption>
+  <thead>
+    <tr>
+      <th scope="col">Grupo</th>
+      <th scope="col">Ruta de entrada</th>
+      <th scope="col">Rol y alcance</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Básicos y de estado (12)</td>
+        <td><code>/management/nomenclatures/currency/list</code> y análogos</td>
+        <td>Consulta: Administrador o Especialista. Escritura: Administrador; Especialista puede actualizar operador, planta y estados del contenedor.</td>
+      </tr>
+      <tr>
+        <td>Logísticos (6)</td>
+        <td><code>/management/nomenclatures/port/list</code> y análogos</td>
+        <td>Consulta: Administrador o Especialista. Alta, edición y eliminación: Administrador; Especialista solo con permiso de actualización del recurso.</td>
+      </tr>
+      <tr>
+        <td>Comerciales (6)</td>
+        <td><code>/management/nomenclatures/contract/list</code> y análogos</td>
+        <td>Consulta: Administrador o Especialista. Solo se registra <code>list</code>: no hay alta ni edición.</td>
+      </tr>
+      <tr>
+        <td>De apoyo (9)</td>
+        <td><code>/management/nomenclatures/airport/list</code> y análogos</td>
+        <td>Consulta: Administrador o Especialista. Escritura: Administrador en los nomencladores con formulario; <code>solicitud-compra</code> es de solo lectura.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Los segmentos de ruta de cada grupo son:
 

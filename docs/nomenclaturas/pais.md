@@ -27,20 +27,81 @@ Gestiona el nomenclador país del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de país. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de país.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/country/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/country/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/country/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/country/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/country/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/country/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/country/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/country/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,12 +117,47 @@ El panel **Filtrar** permite buscar por **Nombre** y por **Código**, ambos camp
 
 **Añadir**, editar y eliminar están sujetos a `canAdd`, `canEdit` y `canDelete` sobre el recurso `Pais`; la edición abre `/country/edit?id=<id>`. La columna **Sync** muestra el resultado de la sincronización con Recomplus.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir país | Añadir | Administrador | `/management/nomenclatures/country/add` |
-| Editar país | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/country/edit?id=<id>` |
-| Eliminar país | Eliminar (papelera) | Administrador | `/management/nomenclatures/country/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/country/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir país</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/country/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar país</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/country/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar país</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/country/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/country/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -73,10 +169,35 @@ El panel **Filtrar** permite buscar por **Nombre** y por **Código**, ambos camp
 
 `CountryFormComponent` es compartido por `/country/add` y `/country/edit?id=<id>`.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Nombre | Campo de texto | Sí | `required` con patrón sin números: «Campo obligatorio.» o «No se permiten caracteres numéricos (0-9) en este campo.». |
-| Código | Campo de texto | Sí | `required` → «Campo obligatorio.» |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> con patrón sin números: «Campo obligatorio.» o «No se permiten caracteres numéricos (0-9) en este campo.».</td>
+      </tr>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> → «Campo obligatorio.»</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** al listado y **Guardar**. 
 

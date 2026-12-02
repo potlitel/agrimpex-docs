@@ -27,18 +27,69 @@ Explora los expedientes documentales de BL y AWB.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| No. BL | Número de conocimiento de embarque. | No |
-| No. Manifiesto | Número de manifiesto. | No |
-| Contenedor | Contenedor vinculado. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. BL</td>
+        <td>Número de conocimiento de embarque.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>No. Manifiesto</td>
+        <td>Número de manifiesto.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Contenedor</td>
+        <td>Contenedor vinculado.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador, Especialista, Logístico o Consultor | `/logistic/documents/explorer` |
-| Seleccionar | Seleccionar | Administrador, Especialista, Logístico o Consultor | `/logistic/documents/explorer` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador, Especialista, Logístico o Consultor</td>
+        <td><code>/logistic/documents/explorer</code></td>
+      </tr>
+      <tr>
+        <td>Seleccionar</td>
+        <td>Seleccionar</td>
+        <td>Administrador, Especialista, Logístico o Consultor</td>
+        <td><code>/logistic/documents/explorer</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

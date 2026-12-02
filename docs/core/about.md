@@ -25,15 +25,53 @@ Descripción institucional del sistema Agrimpex.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Producto | Agrimpex y su propósito. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Producto</td>
+        <td>Agrimpex y su propósito.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Leer | Acceder | Público (sin autenticación) | `/about` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Leer</td>
+        <td>Acceder</td>
+        <td>Público (sin autenticación)</td>
+        <td><code>/about</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 ## Contenido y acceso

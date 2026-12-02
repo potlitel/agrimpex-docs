@@ -27,18 +27,69 @@ Gestiona el nomenclador cliente del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de cliente. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de cliente.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/client/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/client/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/client/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/client/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -54,11 +105,41 @@ El panel **Filtrar** muestra nueve criterios: **Nombre**, **NIT**, **Codigo Clie
 
 El botón de ojo abre la ficha del cliente y, desde ella, **Asociar direcciones** abre un modal con el selector múltiple «Seleccionar direcciones de descarga» y los botones **Cancelar** y **Guardar**. No hay alta, edición ni eliminación de clientes en el listado; la barra ofrece sincronización y exportación.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Consultar ficha | Ver (ojo) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/client/list` |
-| Asociar direcciones de descarga | Asociar direcciones | Administrador | `/management/nomenclatures/client/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/client/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Consultar ficha</td>
+        <td>Ver (ojo)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/client/list</code></td>
+      </tr>
+      <tr>
+        <td>Asociar direcciones de descarga</td>
+        <td>Asociar direcciones</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/client/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/client/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 

@@ -27,20 +27,81 @@ Gestiona el nomenclador buque del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de buque. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de buque.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/ship/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/ship/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/ship/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/ship/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/ship/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,13 +117,53 @@ El panel **Filtrar** ofrece **Nombre**, **No. IMO** y **Bandera**; la búsqueda 
 
 **Añadir** depende de `canAdd` sobre `Buque`, la edición usa `/ship/edit?id=<id>` sin control de rol en el lápiz, el conmutador de **Estado** exige `canEdit` y la papelera aparece solo con `canDelete`.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir buque | Añadir | Administrador | `/management/nomenclatures/ship/add` |
-| Editar buque | Editar (lápiz) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/ship/edit?id=<id>` |
-| Cambiar estado | Conmutador Estado | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/ship/list` |
-| Eliminar buque | Eliminar (papelera) | Administrador | `/management/nomenclatures/ship/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/ship/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir buque</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/ship/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar buque</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/ship/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Estado</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar buque</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/ship/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -74,14 +175,59 @@ El panel **Filtrar** ofrece **Nombre**, **No. IMO** y **Bandera**; la búsqueda 
 
 `ShipFormComponent` se usa en `/ship/add` y `/ship/edit?id=<id>`; el `id` de edición viaja por parámetro de consulta.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Nombre | Campo de texto | Sí | `required` y longitud máxima 255; «Campo obligatorio.». |
-| No. IMO | Campo de texto | No | Longitud máxima 20; errores de la API. |
-| Bandera | Campo de texto | No | Longitud máxima 100. |
-| Tipo | Campo de texto | No | Longitud máxima 50. |
-| Operador | Selector | No | Opciones cargadas desde el backend. |
-| Activo | Conmutador | No | Enlazado a `status`. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 255; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>No. IMO</td>
+        <td>Campo de texto</td>
+        <td>No</td>
+        <td>Longitud máxima 20; errores de la API.</td>
+      </tr>
+      <tr>
+        <td>Bandera</td>
+        <td>Campo de texto</td>
+        <td>No</td>
+        <td>Longitud máxima 100.</td>
+      </tr>
+      <tr>
+        <td>Tipo</td>
+        <td>Campo de texto</td>
+        <td>No</td>
+        <td>Longitud máxima 50.</td>
+      </tr>
+      <tr>
+        <td>Operador</td>
+        <td>Selector</td>
+        <td>No</td>
+        <td>Opciones cargadas desde el backend.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Enlazado a <code>status</code>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar** en alta; **Actualizar** en edición. 
 

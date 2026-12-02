@@ -27,20 +27,81 @@ Gestiona el nomenclador aeropuerto del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de aeropuerto. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de aeropuerto.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/airport/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/airport/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/airport/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/airport/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/airport/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/airport/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/airport/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/airport/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,12 +117,47 @@ El panel **Filtrar** reúne **Código**, **Nombre** y **Ciudad**, tres campos de
 
 **Añadir** está sujeto a `canAdd` sobre `Aeropuerto`; el lápiz de edición no lleva control de rol y abre `/airport/edit?id=<id>`. El conmutador de **Activo** exige `canEdit`; no hay botón **Eliminar** en la tabla.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir aeropuerto | Añadir | Administrador | `/management/nomenclatures/airport/add` |
-| Editar aeropuerto | Editar (lápiz) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/airport/edit?id=<id>` |
-| Cambiar estado | Conmutador Activo | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/airport/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/airport/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir aeropuerto</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/airport/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar aeropuerto</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/airport/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Activo</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/airport/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/airport/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -73,13 +169,53 @@ El panel **Filtrar** reúne **Código**, **Nombre** y **Ciudad**, tres campos de
 
 `AirportFormComponent` da servicio a `/airport/add` y `/airport/edit?id=<id>`; el identificador de edición se recibe por parámetro de consulta.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Código | Campo de texto | Sí | `required` y longitud máxima 10; «Campo obligatorio.». |
-| Nombre | Campo de texto | Sí | `required` y longitud máxima 150; «Campo obligatorio.». |
-| País | Selector de países | Sí | `required` → «Campo obligatorio.». |
-| Ciudad | Campo de texto | No | Sin validadores declarados. |
-| Activo | Conmutador | No | Representa el estado del aeropuerto. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 10; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 150; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>País</td>
+        <td>Selector de países</td>
+        <td>Sí</td>
+        <td><code>required</code> → «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Ciudad</td>
+        <td>Campo de texto</td>
+        <td>No</td>
+        <td>Sin validadores declarados.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Representa el estado del aeropuerto.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** al listado; **Guardar** en alta y **Actualizar** en edición. 
 

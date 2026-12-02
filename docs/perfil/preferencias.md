@@ -25,28 +25,105 @@ Ajusta la visualización del inventario, el control de importaciones y las prior
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Preferencias de Visualización | Edición inline, columnas y detalle de contenedores. | No |
-| Control de Importaciones | Nivel de detalle del listado de importaciones. | No |
-| Prioridades Aduana | Vista completa o compacta de prioridades. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Preferencias de Visualización</td>
+        <td>Edición inline, columnas y detalle de contenedores.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Control de Importaciones</td>
+        <td>Nivel de detalle del listado de importaciones.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Prioridades Aduana</td>
+        <td>Vista completa o compacta de prioridades.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Guardar | Guardar | Todo usuario autenticado | `/profile/preferences` |
-| Cancelar | Cancelar | Todo usuario autenticado | `/profile/preferences` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/profile/preferences</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/profile/preferences</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Preferencias de visualización
 
 La vista `/profile/preferences` organiza los ajustes en tres tarjetas numeradas, con dos opciones seleccionables por tarjeta: seis opciones en total. La tabla **Acciones** anterior resume el propósito con **Guardar** y **Cancelar**, pero esos botones ya no aparecen en la pantalla: no hay cambios pendientes que confirmar ni descartar. Al pulsar una opción distinta de la seleccionada, la vista envía de inmediato una mutación GraphQL `updateUser` con el campo correspondiente. Si la mutación termina bien, la opción queda marcada con una tilde y aparece el aviso «Preferencia guardada»; si falla, aparece «Error al guardar la preferencia» y la selección anterior permanece.
 
-| Grupo | Opciones | Campo que se actualiza |
-|-------|----------|------------------------|
-| 01 / EXPERIENCIA DE TRABAJO | Vista Detallada, Vista Compacta | `terminalInventoryView` |
-| 02 / CONTROL OPERATIVO | Vista Detallada, Vista Compacta | `importsControlView` |
-| 03 / OPERACIÓN ADUANERA | Vista Detallada (Scroll Horizontal), Vista Compacta (SideSheet) | `customsPrioritiesView` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Preferencias de visualización</caption>
+  <thead>
+    <tr>
+      <th scope="col">Grupo</th>
+      <th scope="col">Opciones</th>
+      <th scope="col">Campo que se actualiza</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>01 / EXPERIENCIA DE TRABAJO</td>
+        <td>Vista Detallada, Vista Compacta</td>
+        <td><code>terminalInventoryView</code></td>
+      </tr>
+      <tr>
+        <td>02 / CONTROL OPERATIVO</td>
+        <td>Vista Detallada, Vista Compacta</td>
+        <td><code>importsControlView</code></td>
+      </tr>
+      <tr>
+        <td>03 / OPERACIÓN ADUANERA</td>
+        <td>Vista Detallada (Scroll Horizontal), Vista Compacta (SideSheet)</td>
+        <td><code>customsPrioritiesView</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ### 01 / EXPERIENCIA DE TRABAJO — Preferencias de Visualización
 

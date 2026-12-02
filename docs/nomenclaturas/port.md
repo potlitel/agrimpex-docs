@@ -27,20 +27,81 @@ Gestiona el nomenclador puerto del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de puerto. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de puerto.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/port/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/port/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/port/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/port/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/port/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,13 +117,53 @@ El panel **Filtrar** ofrece **Código** y **Nombre** como campos de texto. La ba
 
 **Añadir**, el lápiz, la papelera y el conmutador de estado se comprueban con `canAdd`, `canEdit`, `canDelete` y `canSync` sobre `Puerto`. La edición abre `/port/edit?id=<id>` y el conmutador de **Estado** muestra **Activo** o **Inactivo**. La columna **Sync** refleja la sincronización con Recomplus.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir puerto | Añadir | Administrador | `/management/nomenclatures/port/add` |
-| Editar puerto | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/port/edit?id=<id>` |
-| Eliminar puerto | Eliminar (papelera) | Administrador | `/management/nomenclatures/port/list` |
-| Cambiar estado | Conmutador Estado | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/port/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/port/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir puerto</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/port/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar puerto</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/port/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar puerto</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Estado</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/port/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -74,13 +175,53 @@ El panel **Filtrar** ofrece **Código** y **Nombre** como campos de texto. La ba
 
 `PortFormComponent` es el formulario de `/port/add` y `/port/edit?id=<id>`; los países se cargan al inicializar el formulario y el componente distingue el caso de Estados Unidos para ajustar el destino.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Código | Campo de texto | Sí | Marcado como obligatorio. |
-| Nombre | Campo de texto | Sí | Marcado como obligatorio. |
-| País | Selector de países | Sí | Obligatorio; las opciones se cargan con `fetchAllCountries()` y enlazan por identificador. |
-| Ciudad | Campo de texto | No | Sin validadores declarados. |
-| Activo | Conmutador | No | Representa el estado del puerto. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td>Marcado como obligatorio.</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td>Marcado como obligatorio.</td>
+      </tr>
+      <tr>
+        <td>País</td>
+        <td>Selector de países</td>
+        <td>Sí</td>
+        <td>Obligatorio; las opciones se cargan con <code>fetchAllCountries()</code> y enlazan por identificador.</td>
+      </tr>
+      <tr>
+        <td>Ciudad</td>
+        <td>Campo de texto</td>
+        <td>No</td>
+        <td>Sin validadores declarados.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Representa el estado del puerto.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** vuelve al listado; **Guardar** en alta y **Actualizar** en edición. El formulario no muestra mensajes de validación propios junto a los campos; solo los asteriscos de obligatoriedad.
 

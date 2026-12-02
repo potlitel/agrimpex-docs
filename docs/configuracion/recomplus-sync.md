@@ -27,30 +27,115 @@ Consulta el historial de sincronización con Recomplus.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Recurso | Nomenclador sincronizado. | No |
-| Fase | Fase del proceso. | No |
-| Última sincronización | Fecha del último intento. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Recurso</td>
+        <td>Nomenclador sincronizado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Fase</td>
+        <td>Fase del proceso.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Última sincronización</td>
+        <td>Fecha del último intento.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador | `/settings/recomplus-sync` |
-| Recargar | Recargar | Administrador | `/settings/recomplus-sync` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador</td>
+        <td><code>/settings/recomplus-sync</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador</td>
+        <td><code>/settings/recomplus-sync</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
 La ruta `/settings/recomplus-sync` exige `ROLE_ADMIN` mediante `canMatch`. El botón **Filtrar** abre el panel con tres criterios:
 
-| Filtro | Control | Efecto |
-|--------|---------|--------|
-| Recurso | Campo de texto | Localiza el nomenclador sincronizado por su nombre. |
-| Estado | Lista desplegable | Reduce el historial al estado de sincronización seleccionado. |
-| Disparado por | Campo de texto | Busca el usuario que originó la ejecución. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Filtros del listado</caption>
+  <thead>
+    <tr>
+      <th scope="col">Filtro</th>
+      <th scope="col">Control</th>
+      <th scope="col">Efecto</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Recurso</td>
+        <td>Campo de texto</td>
+        <td>Localiza el nomenclador sincronizado por su nombre.</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Lista desplegable</td>
+        <td>Reduce el historial al estado de sincronización seleccionado.</td>
+      </tr>
+      <tr>
+        <td>Disparado por</td>
+        <td>Campo de texto</td>
+        <td>Busca el usuario que originó la ejecución.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Limpiar** retira los criterios activos y **Close** cierra el panel; **Recargar** vuelve a consultar el historial. Los recursos, estados y recuentos mostrados dependen de los datos del entorno.
 

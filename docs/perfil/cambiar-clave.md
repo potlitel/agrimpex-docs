@@ -25,19 +25,74 @@ Actualiza la contraseña del usuario autenticado.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Contraseña anterior | Contraseña vigente. | Sí |
-| Nueva contraseña | Contraseña nueva. | Sí |
-| Confirmar contraseña | Repetición de la contraseña nueva. | Sí |
-| Reglas de seguridad | Al menos 10 caracteres, minúscula, mayúscula, número y carácter especial. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Contraseña anterior</td>
+        <td>Contraseña vigente.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Nueva contraseña</td>
+        <td>Contraseña nueva.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Confirmar contraseña</td>
+        <td>Repetición de la contraseña nueva.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Reglas de seguridad</td>
+        <td>Al menos 10 caracteres, minúscula, mayúscula, número y carácter especial.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Guardar | Guardar | Todo usuario autenticado | `/profile/change-password` |
-| Cancelar | Cancelar | Todo usuario autenticado | `/profile` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/profile/change-password</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/profile</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Cambio de contraseña
 

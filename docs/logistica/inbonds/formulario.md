@@ -25,22 +25,91 @@ Crea o edita una solicitud inbond con el mismo formulario.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| No. solicitud | Dato del formulario. | Sí |
-| Proveedor | Dato del formulario. | Sí |
-| Fecha Solicitud | Dato del formulario. | Sí |
-| Estado | Dato del formulario. | Sí |
-| Observaciones | Dato del formulario. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>No. solicitud</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Proveedor</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Fecha Solicitud</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Estado</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Observaciones</td>
+        <td>Dato del formulario.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Crear | Añadir | Administrador, Especialista, Logístico o Calidad | `/logistic/inbond-goods/add` |
-| Editar | Editar | Administrador, Especialista, Logístico o Calidad | `/logistic/inbond-goods/edit` |
-| Guardar | Guardar | Administrador, Especialista, Logístico o Calidad | `Formulario actual` |
-| Cancelar | Cancelar | Administrador, Especialista, Logístico o Calidad | `Listado del módulo` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Crear</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/inbond-goods/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar</td>
+        <td>Editar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/logistic/inbond-goods/edit</code></td>
+      </tr>
+      <tr>
+        <td>Guardar</td>
+        <td>Guardar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Formulario actual</code></td>
+      </tr>
+      <tr>
+        <td>Cancelar</td>
+        <td>Cancelar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>Listado del módulo</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 

@@ -27,20 +27,81 @@ Gestiona el nomenclador fabricante del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de fabricante. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de fabricante.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/manufacturer/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/manufacturer/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/manufacturer/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/manufacturer/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/manufacturer/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,13 +117,53 @@ El panel **Filtrar** ofrece **Nombre**, **Código** y **País**, todos campos de
 
 **Añadir** se comprueba con `canAdd` sobre `Fabricante`. A diferencia de la mayoría, la edición usa un segmento de ruta: `/manufacturer/edit/<id>`. La papelera pide confirmación con «¿Eliminar Fabricante?» y el conmutador de **Activo** requiere `canEdit`; cuando no hay permiso se muestra **Sí** o **No**.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir fabricante | Añadir | Administrador | `/management/nomenclatures/manufacturer/add` |
-| Editar fabricante | Editar (lápiz) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/manufacturer/edit/<id>` |
-| Cambiar estado | Conmutador Activo | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/manufacturer/list` |
-| Eliminar fabricante | Eliminar (papelera) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/manufacturer/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/manufacturer/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir fabricante</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/manufacturer/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar fabricante</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/manufacturer/edit/&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Activo</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar fabricante</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/manufacturer/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -74,13 +175,53 @@ El panel **Filtrar** ofrece **Nombre**, **Código** y **País**, todos campos de
 
 `ManufacturerFormComponent` es el formulario de `/manufacturer/add` y `/manufacturer/edit/<id>`; aquí el identificador viaja como segmento de la ruta, no como parámetro de consulta.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Código | Campo de texto | Sí | `required` y longitud máxima 10; «Campo obligatorio.». |
-| Nombre | Campo de texto | Sí | `required` y longitud máxima 100; «Campo obligatorio.». |
-| Descripción | Área de texto | No | Longitud máxima 500. |
-| País | Selector de países | No | Se enlaza por nombre. |
-| Activo | Conmutador | No | Representa el estado del fabricante. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 10; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 100; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Descripción</td>
+        <td>Área de texto</td>
+        <td>No</td>
+        <td>Longitud máxima 500.</td>
+      </tr>
+      <tr>
+        <td>País</td>
+        <td>Selector de países</td>
+        <td>No</td>
+        <td>Se enlaza por nombre.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Representa el estado del fabricante.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar**; el botón de guardado mantiene la misma etiqueta en alta y en edición. 
 

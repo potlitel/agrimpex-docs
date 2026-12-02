@@ -25,24 +25,101 @@ Muestra el detalle de una notificación y su traza asociada.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Tipo | Tipo de notificación. | No |
-| Referencia | Identificador de la entidad. | Sí |
-| Recibida | Fecha relativa de recepción. | No |
-| Severidad | Informativa, éxito, advertencia o crítica. | No |
-| Título | Titulo de la notificación. | No |
-| Mensaje | Texto de la notificación. | No |
-| ¿Qué significa? | Descripción del evento. | No |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Tipo</td>
+        <td>Tipo de notificación.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Referencia</td>
+        <td>Identificador de la entidad.</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td>Recibida</td>
+        <td>Fecha relativa de recepción.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Severidad</td>
+        <td>Informativa, éxito, advertencia o crítica.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Título</td>
+        <td>Titulo de la notificación.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Mensaje</td>
+        <td>Texto de la notificación.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>¿Qué significa?</td>
+        <td>Descripción del evento.</td>
+        <td>No</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Volver | Volver | Todo usuario autenticado | `Historial de notificaciones` |
-| Marcar como leída | Marcar como leída | Todo usuario autenticado | `/logistic/notification/:entityType/:entityId` |
-| Ver traza asociada | Ver traza asociada | Todo usuario autenticado | `/security/trace/list` |
-| Ir a la vista completa | Ir a la vista completa | Todo usuario autenticado | `/logistic/notification/:entityType/:entityId` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Volver</td>
+        <td>Volver</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>Historial de notificaciones</code></td>
+      </tr>
+      <tr>
+        <td>Marcar como leída</td>
+        <td>Marcar como leída</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/logistic/notification/:entityType/:entityId</code></td>
+      </tr>
+      <tr>
+        <td>Ver traza asociada</td>
+        <td>Ver traza asociada</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/security/trace/list</code></td>
+      </tr>
+      <tr>
+        <td>Ir a la vista completa</td>
+        <td>Ir a la vista completa</td>
+        <td>Todo usuario autenticado</td>
+        <td><code>/logistic/notification/:entityType/:entityId</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Detalle de la notificación
 
@@ -50,15 +127,49 @@ La ruta se documenta con valores concretos de ejemplo: **`/logistic/notification
 
 La cabecera muestra el tipo de entidad y su referencia, junto con **Volver**, que regresa al historial o a `/logistic`. Debajo se muestran tres indicadores: la **severidad** —Informativa, Éxito, Advertencia o Crítica—, el **estado de lectura** —Leída o No leída— y, cuando se resuelve correctamente, *Con traza asociada*.
 
-| Dato | Origen y presentación |
-|------|-----------------------|
-| Tipo | Etiqueta traducida del tipo de notificación. |
-| Referencia | `entityId` de la ruta, por ejemplo `BL-1`. |
-| Recibida | Fecha de creación expresada de forma relativa en español, por ejemplo «hace 2 horas». |
-| Severidad | Valor `severity` de la notificación, con el color del indicador. |
-| Título | Texto breve de la notificación. |
-| Mensaje | Texto descriptivo; solo aparece si la notificación lo trae. |
-| ¿Qué significa? | Descripción asociada al tipo, cuando existe. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Detalle de la notificación</caption>
+  <thead>
+    <tr>
+      <th scope="col">Dato</th>
+      <th scope="col">Origen y presentación</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Tipo</td>
+        <td>Etiqueta traducida del tipo de notificación.</td>
+      </tr>
+      <tr>
+        <td>Referencia</td>
+        <td><code>entityId</code> de la ruta, por ejemplo <code>BL-1</code>.</td>
+      </tr>
+      <tr>
+        <td>Recibida</td>
+        <td>Fecha de creación expresada de forma relativa en español, por ejemplo «hace 2 horas».</td>
+      </tr>
+      <tr>
+        <td>Severidad</td>
+        <td>Valor <code>severity</code> de la notificación, con el color del indicador.</td>
+      </tr>
+      <tr>
+        <td>Título</td>
+        <td>Texto breve de la notificación.</td>
+      </tr>
+      <tr>
+        <td>Mensaje</td>
+        <td>Texto descriptivo; solo aparece si la notificación lo trae.</td>
+      </tr>
+      <tr>
+        <td>¿Qué significa?</td>
+        <td>Descripción asociada al tipo, cuando existe.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 Si no hay ninguna notificación vinculada a la entidad, la página muestra *No se encontró la notificación asociada a esta entidad.* y conserva la referencia y el acceso a la traza.
 

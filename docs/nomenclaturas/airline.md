@@ -27,20 +27,81 @@ Gestiona el nomenclador aerolínea del sistema.
 
 ## Campos
 
-| Campo | Descripción | Obligatorio |
-|-------|-------------|-------------|
-| Buscar | Filtro de texto para localizar registros. | No |
-| Filtrar | Aplica los filtros seleccionados al listado. | No |
-| Nombre | Nombre del elemento de aerolínea. | Sí |
+
+<div class="table-wrapper">
+<table>
+  <caption>Campos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Obligatorio</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Filtro de texto para localizar registros.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Filtrar</td>
+        <td>Aplica los filtros seleccionados al listado.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Nombre del elemento de aerolínea.</td>
+        <td>Sí</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Acciones
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Buscar | Buscar | Administrador o Especialista | `/management/nomenclatures/airline/list` |
-| Recargar | Recargar | Administrador o Especialista | `/management/nomenclatures/airline/list` |
-| Añadir | Añadir | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/airline/list/add` |
-| Eliminar | Eliminar | Administrador, Especialista, Logístico o Calidad | `/management/nomenclatures/airline/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Acciones</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Buscar</td>
+        <td>Buscar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+      <tr>
+        <td>Recargar</td>
+        <td>Recargar</td>
+        <td>Administrador o Especialista</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+      <tr>
+        <td>Añadir</td>
+        <td>Añadir</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/airline/list/add</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar</td>
+        <td>Eliminar</td>
+        <td>Administrador, Especialista, Logístico o Calidad</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 ## Filtros del listado
 
@@ -56,13 +117,53 @@ El panel **Filtrar** ofrece **Código** (control `iataCode`) y **Nombre**, ambos
 
 **Añadir**, el lápiz, la papelera y el conmutador de **Activo** dependen de `canAdd`, `canEdit`, `canDelete` y `canSync` sobre `Aerolinea`; la edición abre `/airline/edit?id=<id>`. La columna **Sync** indica si la aerolínea está sincronizada.
 
-| Acción | Botón | Rol | Ruta |
-|--------|-------|-----|------|
-| Añadir aerolínea | Añadir | Administrador | `/management/nomenclatures/airline/add` |
-| Editar aerolínea | Editar (lápiz) | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/airline/edit?id=<id>` |
-| Eliminar aerolínea | Eliminar (papelera) | Administrador | `/management/nomenclatures/airline/list` |
-| Cambiar estado | Conmutador Activo | Administrador; Especialista con permiso de actualización | `/management/nomenclatures/airline/list` |
-| Exportar | Generar Excel (.xlsx) | Administrador o Especialista (botón sin control de rol) | `/management/nomenclatures/airline/list` |
+
+<div class="table-wrapper">
+<table>
+  <caption>Operaciones y estados</caption>
+  <thead>
+    <tr>
+      <th scope="col">Acción</th>
+      <th scope="col">Botón</th>
+      <th scope="col">Rol</th>
+      <th scope="col">Ruta</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Añadir aerolínea</td>
+        <td>Añadir</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/airline/add</code></td>
+      </tr>
+      <tr>
+        <td>Editar aerolínea</td>
+        <td>Editar (lápiz)</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/airline/edit?id=&lt;id&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Eliminar aerolínea</td>
+        <td>Eliminar (papelera)</td>
+        <td>Administrador</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+      <tr>
+        <td>Cambiar estado</td>
+        <td>Conmutador Activo</td>
+        <td>Administrador; Especialista con permiso de actualización</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+      <tr>
+        <td>Exportar</td>
+        <td>Generar Excel (.xlsx)</td>
+        <td>Administrador o Especialista (botón sin control de rol)</td>
+        <td><code>/management/nomenclatures/airline/list</code></td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 
 
@@ -74,13 +175,53 @@ El panel **Filtrar** ofrece **Código** (control `iataCode`) y **Nombre**, ambos
 
 `AirlineFormComponent` se comparte entre `/airline/add` y `/airline/edit?id=<id>`; los países se cargan al iniciar y el estado se traduce a `ACTIVE`/`INACTIVE`.
 
-| Campo | Control | Obligatorio | Validación y mensaje |
-|-------|---------|-------------|----------------------|
-| Código | Campo de texto (`iataCode`) | Sí | `required` y longitud máxima 5; «Campo obligatorio.». |
-| Nombre | Campo de texto | Sí | `required` y longitud máxima 150; «Campo obligatorio.». |
-| País | Selector de países | Sí | Obligatorio; opciones cargadas al inicializar. |
-| Activo | Conmutador | No | Se enlaza con `status`. |
-| Logotipo | Zona de carga de imagen | No | Muestra «Seleccione el fichero de imagen o logotipo correspondiente» y el botón **Seleccionar archivo imagen**. |
+
+<div class="table-wrapper">
+<table>
+  <caption>Formulario (alta y edición)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Campo</th>
+      <th scope="col">Control</th>
+      <th scope="col">Obligatorio</th>
+      <th scope="col">Validación y mensaje</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td>Código</td>
+        <td>Campo de texto (<code>iataCode</code>)</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 5; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>Nombre</td>
+        <td>Campo de texto</td>
+        <td>Sí</td>
+        <td><code>required</code> y longitud máxima 150; «Campo obligatorio.».</td>
+      </tr>
+      <tr>
+        <td>País</td>
+        <td>Selector de países</td>
+        <td>Sí</td>
+        <td>Obligatorio; opciones cargadas al inicializar.</td>
+      </tr>
+      <tr>
+        <td>Activo</td>
+        <td>Conmutador</td>
+        <td>No</td>
+        <td>Se enlaza con <code>status</code>.</td>
+      </tr>
+      <tr>
+        <td>Logotipo</td>
+        <td>Zona de carga de imagen</td>
+        <td>No</td>
+        <td>Muestra «Seleccione el fichero de imagen o logotipo correspondiente» y el botón <strong>Seleccionar archivo imagen</strong>.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
 
 **Regresar** y **Guardar**. 
 

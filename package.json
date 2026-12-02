@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus start",
+    "start": "electron .",
     "build": "docusaurus build",
     "check:docs": "node scripts/check-doc-coverage.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.js",
@@ -20,9 +20,13 @@
     "@docusaurus/preset-classic": "^3.7.0",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^24.13.3",
+    "lodash": "^4.17.21",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "wait-on": "^9.5.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.9.2",
