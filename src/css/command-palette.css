@@ -37,6 +37,14 @@
   gap: 0.75rem;
   padding: 0.85rem 1.1rem;
   border-bottom: 1px solid var(--ifm-color-emphasis-300, #e5e7eb);
+  background-color: var(--ifm-background-surface-color, #ffffff);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+[data-theme='dark'] .ag-command-input-row {
+  border-bottom-color: rgba(148, 163, 184, 0.2);
+  background-color: var(--ifm-background-surface-color, #1e293b);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
 }
 
 .ag-command-search-icon {
@@ -63,15 +71,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.5rem;
-  padding: 0.1rem 0.35rem;
+  min-width: 1.6rem;
+  padding: 0.15rem 0.4rem;
   border: 1px solid var(--ifm-color-emphasis-300, #d1d5db);
-  border-radius: 5px;
+  border-bottom-width: 2px;
+  border-radius: 6px;
   background-color: var(--ifm-color-emphasis-100, #f3f4f6);
+  box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.08);
   color: var(--ifm-font-color-base);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.72rem;
   line-height: 1.4;
+  user-select: none;
+}
+
+[data-theme='dark'] .ag-command-kbd {
+  border-color: rgba(148, 163, 184, 0.35);
+  background-color: rgba(148, 163, 184, 0.12);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
 }
 
 .ag-command-results {
@@ -82,38 +99,44 @@
 }
 
 .ag-command-group + .ag-command-group {
-  margin-top: 0.45rem;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200, #e5e7eb);
 }
 
-.ag-command-group-title {
-  padding: 0.45rem 0.75rem 0.3rem;
-  color: var(--ifm-color-emphasis-600, #6b7280);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+[data-theme='dark'] .ag-command-group + .ag-command-group {
+  border-top-color: rgba(148, 163, 184, 0.16);
 }
 
 .ag-command-result {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   width: 100%;
-  gap: 0.15rem;
-  padding: 0.55rem 0.75rem;
-  border: 0;
-  border-left: 3px solid transparent;
-  border-radius: 8px;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
   color: var(--ifm-font-color-base);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--ag-transition), border-color var(--ag-transition);
+  transition:
+    background-color var(--ag-transition),
+    border-color var(--ag-transition),
+    box-shadow var(--ag-transition);
 }
 
 .ag-command-result:hover,
 .ag-command-result--active {
-  border-left-color: var(--ifm-color-primary);
+  border-color: rgba(30, 58, 138, 0.16);
   background-color: var(--ag-surface-active);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme='dark'] .ag-command-result:hover,
+[data-theme='dark'] .ag-command-result--active {
+  border-color: rgba(96, 165, 250, 0.24);
+  box-shadow: none;
 }
 
 .ag-command-result:focus-visible {
@@ -121,14 +144,67 @@
   box-shadow: var(--ag-focus-ring);
 }
 
+.ag-command-result-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background-color: var(--ifm-color-emphasis-100, #f3f4f6);
+  color: var(--ifm-color-primary, #1e3a8a);
+  transition:
+    background-color var(--ag-transition),
+    color var(--ag-transition);
+}
+
+[data-theme='dark'] .ag-command-result-icon {
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #93c5fd;
+}
+
+.ag-command-result--active .ag-command-result-icon {
+  background-color: var(--ifm-color-primary, #1e3a8a);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .ag-command-result--active .ag-command-result-icon {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.ag-command-result-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.08rem;
+}
+
+.ag-command-result-meta {
+  color: var(--ifm-color-emphasis-600, #6b7280);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .ag-command-result-meta {
+  color: #94a3b8;
+}
+
 .ag-command-result-title {
-  font-size: 0.92rem;
-  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .ag-command-result-snippet {
   color: var(--ifm-color-emphasis-700, #4b5563);
   font-size: 0.78rem;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -136,6 +212,44 @@
 
 [data-theme='dark'] .ag-command-result-snippet {
   color: #cbd5e1;
+}
+
+.ag-command-highlight {
+  padding: 0 0.08em;
+  border-radius: 3px;
+  background-color: rgba(250, 204, 21, 0.38);
+  color: #713f12;
+}
+
+[data-theme='dark'] .ag-command-highlight {
+  background-color: rgba(250, 204, 21, 0.24);
+  color: #fef3c7;
+}
+
+.ag-command-result-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 6px;
+  color: var(--ifm-color-primary, #1e3a8a);
+  opacity: 0;
+  transition: opacity var(--ag-transition);
+}
+
+[data-theme='dark'] .ag-command-result-action {
+  color: #93c5fd;
+}
+
+.ag-command-result--active .ag-command-result-action {
+  opacity: 1;
+  background-color: rgba(30, 58, 138, 0.08);
+}
+
+[data-theme='dark'] .ag-command-result--active .ag-command-result-action {
+  background-color: rgba(96, 165, 250, 0.14);
 }
 
 .ag-command-empty {
@@ -146,18 +260,25 @@
 
 .ag-command-footer {
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   gap: 1rem;
   padding: 0.6rem 1rem;
   border-top: 1px solid var(--ifm-color-emphasis-300, #e5e7eb);
+  background-color: var(--ifm-background-surface-color, #ffffff);
   color: var(--ifm-color-emphasis-700, #4b5563);
   font-size: 0.75rem;
+}
+
+[data-theme='dark'] .ag-command-footer {
+  border-top-color: rgba(148, 163, 184, 0.2);
+  background-color: var(--ifm-background-surface-color, #1e293b);
 }
 
 .ag-command-footer > span {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .ag-command-count {

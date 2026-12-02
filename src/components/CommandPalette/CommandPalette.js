@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {Fragment, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import {useHistory} from '@docusaurus/router';
 import LucideIcon from '@site/src/components/icons/LucideIcon';
@@ -17,12 +17,123 @@ const CATEGORY_ORDER = [
   'General',
 ];
 
+const CATEGORY_ICONS = {
+  Autenticación: 'LogIn',
+  Administración: 'ClipboardList',
+  Logística: 'Truck',
+  Nomenclaturas: 'Boxes',
+  Seguridad: 'Shield',
+  Reportes: 'BarChart3',
+  Calidad: 'Info',
+  Configuración: 'Settings2',
+  Perfil: 'UserRound',
+  'Acerca del Sistema': 'BookOpen',
+  General: 'BookOpen',
+};
+
+function getCategoryIcon(category) {
+  return CATEGORY_ICONS[category] ?? 'BookOpen';
+}
+
 function normalize(value) {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim();
+}
+
+function getHighlightSegments(text, tokens) {
+  const source = text ?? '';
+  if (!source || tokens.length === 0) {
+    return [{text: source, match: false}];
+  }
+
+  const chars = Array.from(source);
+  let normalized = '';
+  const indexMap = [];
+
+  chars.forEach((char, charIndex) => {
+    const normalizedChar = char
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    normalized += normalizedChar;
+    for (let index = 0; index < normalizedChar.length; index += 1) {
+      indexMap.push(charIndex);
+    }
+  });
+  indexMap.push(chars.length);
+
+  const ranges = [];
+  for (const token of tokens) {
+    if (!token) {
+      continue;
+    }
+    let from = 0;
+    while (from < normalized.length) {
+      const matchIndex = normalized.indexOf(token, from);
+      if (matchIndex === -1) {
+        break;
+      }
+      ranges.push([matchIndex, matchIndex + token.length]);
+      from = matchIndex + token.length;
+    }
+  }
+
+  if (ranges.length === 0) {
+    return [{text: source, match: false}];
+  }
+
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const merged = [];
+  for (const [start, end] of ranges) {
+    const previous = merged[merged.length - 1];
+    if (previous && start <= previous[1]) {
+      previous[1] = Math.max(previous[1], end);
+    } else {
+      merged.push([start, end]);
+    }
+  }
+
+  const segments = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    const originalStart = indexMap[start];
+    const originalEnd = indexMap[end] ?? chars.length;
+    if (originalStart > cursor) {
+      segments.push({
+        text: chars.slice(cursor, originalStart).join(''),
+        match: false,
+      });
+    }
+    segments.push({
+      text: chars.slice(originalStart, originalEnd).join(''),
+      match: true,
+    });
+    cursor = originalEnd;
+  }
+  if (cursor < chars.length) {
+    segments.push({text: chars.slice(cursor).join(''), match: false});
+  }
+  return segments;
+}
+
+function Highlight({text, tokens}) {
+  const segments = getHighlightSegments(text, tokens);
+  return (
+    <>
+      {segments.map((segment, index) =>
+        segment.match ? (
+          <mark className="ag-command-highlight" key={index}>
+            {segment.text}
+          </mark>
+        ) : (
+          <Fragment key={index}>{segment.text}</Fragment>
+        ),
+      )}
+    </>
+  );
 }
 
 function getEntries(pluginData) {
@@ -288,7 +399,6 @@ export default function CommandPalette() {
           ) : (
             groups.map(([category, items]) => (
               <div className="ag-command-group" key={category}>
-                <div className="ag-command-group-title">{category}</div>
                 {items.map((result) => {
                   flatIndex += 1;
                   const index = flatIndex;
@@ -304,11 +414,31 @@ export default function CommandPalette() {
                       ref={index === activeIndex ? activeResultRef : null}
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => navigateTo(result)}>
-                      <span className="ag-command-result-title">
-                        {result.entry.title}
+                      <span className="ag-command-result-icon" aria-hidden="true">
+                        <LucideIcon
+                          name={getCategoryIcon(result.entry.category)}
+                          size={18}
+                        />
                       </span>
-                      <span className="ag-command-result-snippet">
-                        {getSnippet(result.entry, tokens)}
+                      <span className="ag-command-result-body">
+                        <span className="ag-command-result-meta">
+                          <Highlight
+                            text={result.entry.category}
+                            tokens={tokens}
+                          />
+                        </span>
+                        <span className="ag-command-result-title">
+                          <Highlight text={result.entry.title} tokens={tokens} />
+                        </span>
+                        <span className="ag-command-result-snippet">
+                          <Highlight
+                            text={getSnippet(result.entry, tokens)}
+                            tokens={tokens}
+                          />
+                        </span>
+                      </span>
+                      <span className="ag-command-result-action" aria-hidden="true">
+                        <LucideIcon name="CornerDownLeft" size={16} />
                       </span>
                     </button>
                   );
