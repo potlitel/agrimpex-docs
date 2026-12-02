@@ -75,9 +75,8 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'Agrimpex',
         logo: {
-          alt: 'Logo Agrimpex',
+          alt: 'Agrimpex Caribe',
           src: 'img/logo.png',
         },
         items: [
@@ -110,8 +109,8 @@ const config = {
       footer: {
         style: 'dark',
         logo: {
-          alt: 'Logo Agrimpex',
-          src: 'img/logo.svg',
+          alt: 'Agrimpex Caribe',
+          src: 'img/logo.png',
           href: '/docs/intro',
         },
         links: [
