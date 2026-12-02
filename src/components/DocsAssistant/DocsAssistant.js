@@ -2,27 +2,17 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import LucideIcon from '@site/src/components/icons/LucideIcon';
+import {
+  DEFAULT_SUGGESTIONS,
+  FALLBACK_SUGGESTIONS,
+  analyzeMessage,
+  buildSocialReply,
+  getTechnicalLead,
+} from './conversation.mjs';
 import {createSearchIndex, getSnippet, searchSections} from './search.mjs';
 
-const GREETING =
-  'Hola 👋 Soy el asistente del manual de Agrimpex. Puedo ayudarte a encontrar procedimientos, campos y acciones. Prueba con una consulta o elige una sugerencia.';
-
-const SUGGESTIONS = [
-  '¿Cómo creo un usuario?',
-  'Registrar un contenedor',
-  'Desaduanaje',
-  'Recuperar contraseña',
-  'Consultar un cliente',
-  'Ver reportes',
-];
-
-const FALLBACK_SUGGESTIONS = [
-  'usuario',
-  'contenedor',
-  'desaduanaje',
-  'reportes',
-  'contraseña',
-];
+const INITIAL_GREETING =
+  'Hola 👋 Soy el asistente del manual de Agrimpex. Puedo conversar brevemente y ayudarte a encontrar procedimientos, campos, acciones y conceptos. ¿En qué puedo ayudarte? También puedes elegir una sugerencia.';
 
 function getMessageCounter() {
   let counter = 0;
@@ -103,6 +93,7 @@ export default function DocsAssistant() {
   const [messages, setMessages] = useState([]);
   const [index, setIndex] = useState(null);
   const [preparing, setPreparing] = useState(false);
+  const [thinking, setThinking] = useState(false);
   const pluginData = usePluginData('local-search-index');
   const sections = useMemo(() => pluginData?.sections ?? [], [pluginData]);
   const bubbleRef = useRef(null);
@@ -111,7 +102,18 @@ export default function DocsAssistant() {
   const messagesRef = useRef(null);
   const previousFocusRef = useRef(null);
   const greetedRef = useRef(false);
+  const replyTimerRef = useRef(null);
+  const replyPendingRef = useRef(false);
   const nextMessageId = useMemo(getMessageCounter, []);
+
+  useEffect(
+    () => () => {
+      if (replyTimerRef.current) {
+        window.clearTimeout(replyTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!open || greetedRef.current) {
@@ -123,8 +125,8 @@ export default function DocsAssistant() {
       {
         id: nextMessageId(),
         role: 'assistant',
-        text: GREETING,
-        suggestions: SUGGESTIONS,
+        text: INITIAL_GREETING,
+        suggestions: DEFAULT_SUGGESTIONS,
       },
     ]);
   }, [nextMessageId, open]);
@@ -205,42 +207,73 @@ export default function DocsAssistant() {
       top: messagesRef.current.scrollHeight,
       behavior: getScrollBehavior(),
     });
-  }, [messages, open, preparing]);
+  }, [messages, open, preparing, thinking]);
 
   const ask = useCallback(
     (question) => {
       const trimmed = question.trim();
-      if (!trimmed || !index) {
+      if (!trimmed || replyPendingRef.current) {
         return;
       }
 
-      const results = searchSections(index, trimmed, 3);
-      const answer =
-        results.length > 0
-          ? {
-              id: nextMessageId(),
-              role: 'assistant',
-              text:
-                results.length === 1
-                  ? 'Encontré esta sección del manual:'
-                  : 'Encontré estas secciones del manual:',
-              query: trimmed,
-              results,
-            }
-          : {
-              id: nextMessageId(),
-              role: 'assistant',
-              text: `No lo encontré en el manual. Prueba con otra palabra o elige una de estas consultas:`,
-              tone: 'fallback',
-              suggestions: FALLBACK_SUGGESTIONS,
-            };
+      const analysis = analyzeMessage(trimmed);
 
+      if (!analysis.isSocial && !index) {
+        return;
+      }
+
+      replyPendingRef.current = true;
       setMessages((current) => [
         ...current,
         {id: nextMessageId(), role: 'user', text: trimmed},
-        answer,
       ]);
       setQuery('');
+      setThinking(true);
+
+      // Pequeña pausa para que el indicador de escritura sea perceptible.
+      const delay = analysis.isSocial ? 500 : 700;
+      replyTimerRef.current = window.setTimeout(() => {
+        let answer;
+
+        if (analysis.isSocial) {
+          const reply = buildSocialReply(analysis);
+          answer = {
+            id: nextMessageId(),
+            role: 'assistant',
+            text: reply.text,
+            suggestions: reply.suggestions,
+          };
+        } else {
+          const searchQuery = analysis.remainder || trimmed;
+          const results = searchSections(index, searchQuery, 3);
+          const lead = getTechnicalLead(analysis);
+          answer =
+            results.length > 0
+              ? {
+                  id: nextMessageId(),
+                  role: 'assistant',
+                  text: `${lead}${
+                    results.length === 1
+                      ? 'Encontré esta sección del manual:'
+                      : 'Encontré estas secciones del manual:'
+                  }`,
+                  query: searchQuery,
+                  results,
+                }
+              : {
+                  id: nextMessageId(),
+                  role: 'assistant',
+                  text: `${lead}No lo encontré en el manual. Prueba con otra palabra o elige una de estas consultas:`,
+                  tone: 'fallback',
+                  suggestions: FALLBACK_SUGGESTIONS,
+                };
+        }
+
+        setMessages((current) => [...current, answer]);
+        setThinking(false);
+        replyPendingRef.current = false;
+        replyTimerRef.current = null;
+      }, delay);
     },
     [index, nextMessageId],
   );
@@ -296,7 +329,7 @@ export default function DocsAssistant() {
           <header className="ag-assistant-header">
             <div className="ag-assistant-heading">
               <span className="ag-assistant-eyebrow">Asistente del manual</span>
-              <h2 id="ag-assistant-title">Buscar en lenguaje natural</h2>
+              <h2 id="ag-assistant-title">Conversa y busca en el manual</h2>
             </div>
             <button
               type="button"
@@ -312,6 +345,7 @@ export default function DocsAssistant() {
             role="log"
             aria-live="polite"
             aria-relevant="additions"
+            aria-busy={thinking}
             ref={messagesRef}>
             {messages.map((message) => (
               <Message
@@ -321,6 +355,22 @@ export default function DocsAssistant() {
                 onNavigate={closeAssistant}
               />
             ))}
+            {thinking && (
+              <div
+                className="ag-assistant-message ag-assistant-message--typing"
+                role="status">
+                <span
+                  className="ag-assistant-typing-bubble"
+                  aria-hidden="true">
+                  <span className="ag-assistant-typing-dot" />
+                  <span className="ag-assistant-typing-dot" />
+                  <span className="ag-assistant-typing-dot" />
+                </span>
+                <span className="ag-assistant-sr-only">
+                  El asistente está escribiendo…
+                </span>
+              </div>
+            )}
             {preparing && (
               <div className="ag-assistant-preparing" role="status">
                 Preparando el índice del manual…
@@ -341,16 +391,16 @@ export default function DocsAssistant() {
                 preparing
                   ? 'Preparando búsqueda…'
                   : index
-                    ? 'Escribe tu consulta…'
+                    ? 'Escribe tu consulta o saluda…'
                     : 'Buscador no disponible'
               }
-              aria-label="Escribe tu consulta para el asistente del manual"
+              aria-label="Escribe tu consulta o saludo para el asistente del manual"
               onChange={(event) => setQuery(event.target.value)}
             />
             <button
               type="submit"
               className="ag-assistant-send"
-              disabled={!index || !query.trim()}
+              disabled={!index || !query.trim() || thinking}
               aria-label="Buscar en el manual">
               <LucideIcon name="Send" size={18} />
             </button>

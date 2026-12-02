@@ -203,10 +203,54 @@ sitio web como en la app de escritorio.
 
 - Escribe una consulta (por ejemplo, «cómo creo un usuario» o «desaduanaje») y
   pulsa `Enter`.
+- Al enviar un mensaje, aparece un indicador animado de escritura mientras el
+  asistente prepara la respuesta.
 - El asistente muestra hasta tres secciones relevantes; usa **Ver en el manual**
   para abrir la página y el ancla correspondientes.
 - Los chips de sugerencias permiten empezar con consultas frecuentes. Si no hay
   resultados, propone alternativas.
+- También responde saludos, agradecimientos, despedidas y preguntas sobre su
+  funcionamiento. Si combinas un saludo con una consulta («Hola, ¿cómo creo un
+  usuario?»), primero te saluda y después busca la parte técnica.
+- Si preguntas por algo externo (clima, noticias, hora, recetas, etc.), te indica
+  que solo puede consultar el manual y te ofrece alternativas.
+
+### 💬 Conversación y formalidades
+
+La capa conversacional está en
+`src/components/DocsAssistant/conversation.mjs`. Reconoce saludos, cómo estás,
+identidad, capacidades, agradecimientos, despedidas, disculpas, afirmaciones,
+solicitudes de atención humana, quejas y small talk. Los mensajes puramente
+sociales no consultan el índice; los mixtos conservan el saludo y buscan la
+consulta técnica.
+
+Para añadir una fórmula nueva, agrega un objeto a `CONVERSATION_INTENTS` con sus
+patrones normalizados (minúsculas, sin tildes y separados por palabras) y sus
+respuestas:
+
+```js
+{
+  id: 'bienvenida',
+  patterns: [['bienvenido'], ['bienvenida']],
+  responses: ['¡Bienvenido! ¿Qué necesitas consultar?'],
+  suggestions: DEFAULT_SUGGESTIONS,
+}
+```
+
+Los saludos nuevos se añaden a `CONVERSATION_GREETINGS` con `tokens` y
+`display`. Los temas externos se declaran en `OUT_OF_SCOPE_TOPICS` con frases
+completas para no bloquear consultas del dominio como «estado del contenedor»:
+
+```js
+{
+  id: 'weather',
+  label: 'el clima',
+  phrases: [['estado', 'del', 'tiempo'], ['clima'], ['temperatura']],
+}
+```
+
+Después vuelve a compilar con `npm run build` (o `npm run desktop:build`) y
+verifica la conversación con `npm run start:web`.
 
 ### 🔤 Ampliar stopwords y sinónimos
 
