@@ -87,10 +87,9 @@ function groupResults(results) {
     groups.get(result.entry.category).push(result);
   }
 
-  return [...groups.entries()].sort(
-    ([categoryA], [categoryB]) =>
-      CATEGORY_ORDER.indexOf(categoryA) - CATEGORY_ORDER.indexOf(categoryB),
-  );
+  // `results` already arrives ordered: by category when the query is empty
+  // and by relevance when searching. Preserve that order for the groups.
+  return [...groups.entries()];
 }
 
 export default function CommandPalette() {
@@ -100,6 +99,7 @@ export default function CommandPalette() {
   const inputRef = useRef(null);
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const activeResultRef = useRef(null);
   const history = useHistory();
   const pluginData = usePluginData('local-search-index');
   const entries = useMemo(() => getEntries(pluginData), [pluginData]);
@@ -111,16 +111,31 @@ export default function CommandPalette() {
 
   const results = useMemo(() => {
     if (tokens.length === 0) {
-      return entries.slice(0, 12).map((entry) => ({entry, score: 0}));
+      return entries
+        .map((entry) => ({entry, score: 0}))
+        .sort((a, b) => {
+          const indexA = CATEGORY_ORDER.indexOf(a.entry.category);
+          const indexB = CATEGORY_ORDER.indexOf(b.entry.category);
+          const orderA = indexA === -1 ? CATEGORY_ORDER.length : indexA;
+          const orderB = indexB === -1 ? CATEGORY_ORDER.length : indexB;
+          return (
+            orderA - orderB ||
+            a.entry.title.localeCompare(b.entry.title)
+          );
+        });
     }
     return entries
       .map((entry) => ({entry, score: scoreEntry(entry, tokens)}))
       .filter((result) => result.score >= 0)
-      .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
-      .slice(0, 20);
+      .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
   }, [entries, tokens]);
 
   const groups = useMemo(() => groupResults(results), [results]);
+
+  const orderedResults = useMemo(
+    () => groups.flatMap(([, items]) => items),
+    [groups],
+  );
 
   const close = useCallback(() => {
     setOpen(false);
@@ -180,6 +195,10 @@ export default function CommandPalette() {
     setActiveIndex(0);
   }, [query]);
 
+  useEffect(() => {
+    activeResultRef.current?.scrollIntoView({block: 'nearest'});
+  }, [activeIndex]);
+
   const onDialogKeyDown = (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -189,7 +208,9 @@ export default function CommandPalette() {
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setActiveIndex((index) => Math.min(index + 1, results.length - 1));
+      setActiveIndex((index) =>
+        Math.min(index + 1, orderedResults.length - 1),
+      );
       return;
     }
 
@@ -201,7 +222,7 @@ export default function CommandPalette() {
 
     if (event.key === 'Enter') {
       event.preventDefault();
-      navigateTo(results[activeIndex]);
+      navigateTo(orderedResults[activeIndex]);
       return;
     }
 
@@ -280,6 +301,7 @@ export default function CommandPalette() {
                         index === activeIndex ? 'ag-command-result--active' : ''
                       }`}
                       key={result.entry.permalink}
+                      ref={index === activeIndex ? activeResultRef : null}
                       onMouseEnter={() => setActiveIndex(index)}
                       onClick={() => navigateTo(result)}>
                       <span className="ag-command-result-title">
@@ -297,6 +319,10 @@ export default function CommandPalette() {
         </div>
 
         <div className="ag-command-footer">
+          <span className="ag-command-count">
+            {orderedResults.length}{' '}
+            {orderedResults.length === 1 ? 'resultado' : 'resultados'}
+          </span>
           <span>
             <kbd className="ag-command-kbd">↑</kbd>
             <kbd className="ag-command-kbd">↓</kbd> Navegar
