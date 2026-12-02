@@ -2,42 +2,85 @@ name: Desktop
 
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Plataforma a compilar'
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - linux
+          - windows
+          - macos
   push:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 concurrency:
-  group: desktop-${{ github.ref }}
+  group: desktop-${{ github.ref }}-${{ github.event.inputs.platform || 'all' }}
   cancel-in-progress: true
 
+env:
+  NODE_VERSION: '20'
+  ELECTRON_CACHE: ${{ github.workspace }}/.cache/electron
+  ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+
 jobs:
+  setup:
+    name: Prepare matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Build matrix from platform input
+        id: matrix
+        shell: bash
+        run: |
+          platform="${{ inputs.platform || 'all' }}"
+          entries=()
+          if [[ "$platform" == "all" || "$platform" == "linux" ]]; then
+            entries+=('{"os":"ubuntu-latest","target":"linux","artifacts":"dist/*.AppImage\ndist/*.deb\ndist/SHA256SUMS-*.txt"}')
+          fi
+          if [[ "$platform" == "all" || "$platform" == "windows" ]]; then
+            entries+=('{"os":"windows-latest","target":"win","artifacts":"dist/*.exe\ndist/SHA256SUMS-*.txt"}')
+          fi
+          if [[ "$platform" == "all" || "$platform" == "macos" ]]; then
+            entries+=('{"os":"macos-latest","target":"mac","artifacts":"dist/*.dmg\ndist/SHA256SUMS-*.txt"}')
+          fi
+          matrix=$(IFS=,; echo "[${entries[*]}]")
+          echo "matrix={\"include\":$matrix}" >> "$GITHUB_OUTPUT"
+          echo "Matriz generada: {\"include\":$matrix}"
+
   build:
-    name: Build (${{ matrix.os }})
+    name: Build (${{ matrix.target }})
+    needs: setup
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: linux
-            artifacts: |
-              dist/*.AppImage
-              dist/*.deb
-          - os: windows-latest
-            target: win
-            artifacts: |
-              dist/*.exe
-          - os: macos-latest
-            target: mac
-            artifacts: |
-              dist/*.dmg
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
+
+      - name: Cache Electron binaries
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/electron
+            .cache/electron-builder
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            electron-${{ runner.os }}-
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -51,9 +94,37 @@ jobs:
         run: npx electron-builder --${{ matrix.target }} --publish never
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Generate checksums
+        run: node scripts/checksums.mjs dist SHA256SUMS-${{ matrix.target }}.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: agrimpex-manual-${{ matrix.target }}
           path: ${{ matrix.artifacts }}
           if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Show downloaded files
+        run: ls -lh artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true

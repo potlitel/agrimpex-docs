@@ -25,6 +25,7 @@
     "desktop:dist:mac": "npm run desktop:build && electron-builder --mac",
     "build": "docusaurus build",
     "check:docs": "node scripts/check-doc-coverage.mjs",
+    "checksums:desktop": "node scripts/checksums.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.js",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

@@ -157,6 +157,96 @@ npm version patch --no-git-tag-version
 - Para Windows/macOS, generar los instaladores en ese sistema o ejecutar el workflow **Desktop** de GitHub Actions (manual o tag `v*`) y descargar los artefactos.
 - Verificar el paquete abriéndolo desde `dist/` y comprobando una página, la búsqueda y el botón «Volver al sistema».
 
+### 💾 Copiar la app en una memoria USB
+
+La app se distribuye como **un solo archivo ejecutable** por sistema operativo. No necesita instalación, Node.js ni conexión a internet.
+
+| Sistema destino | Archivo a llevar | Cómo se ejecuta |
+|---|---|---|
+| Linux x86_64 | `Agrimpex-Manual-<versión>-x86_64.AppImage` | `chmod +x` y doble clic |
+| Windows x64 (portable) | `Agrimpex-Manual-Portable-<versión>-x64.exe` | doble clic |
+| Windows x64 (instalable) | `Agrimpex-Manual-Setup-<versión>-x64.exe` | instalador con accesos directos |
+| Linux (instalable) | `Agrimpex-Manual-<versión>-amd64.deb` | `sudo apt install ./archivo.deb` |
+
+> Un mismo archivo no funciona en Linux y Windows a la vez: lleva el que corresponda al equipo destino. Los nombres incluyen la versión; si actualizas la app, cambia también el archivo de la memoria.
+
+#### 🐧 Linux (AppImage)
+
+1. Copiar a la memoria USB:
+
+   ```bash
+   cp dist/Agrimpex-Manual-1.0.0-x86_64.AppImage /media/$USER/TU_USB/Manual-Agrimpex.AppImage
+   ```
+
+   (o arrastrarlo desde el explorador de archivos).
+
+2. En el otro equipo, dar permiso de ejecución (si se perdió al copiar, por ejemplo en FAT32):
+
+   ```bash
+   chmod +x Manual-Agrimpex.AppImage
+   ```
+
+   También vale: clic derecho → Propiedades → *Permitir ejecutar como programa*.
+
+3. Ejecutar:
+
+   ```bash
+   ./Manual-Agrimpex.AppImage
+   ```
+
+   o doble clic. Abre la ventana del manual directamente.
+
+4. Si el equipo no tiene FUSE (raro, pero pasa en algunas distros):
+
+   ```bash
+   ./Manual-Agrimpex.AppImage --appimage-extract-and-run
+   ```
+
+#### 🪟 Windows (portable)
+
+1. Generar el `.exe` en un equipo Windows o desde GitHub Actions:
+   - En Windows: `npm run desktop:dist:win`.
+   - O en GitHub → **Actions** → workflow **Desktop** → *Run workflow* (o publicar un tag `v*`) → descargar el artefacto `agrimpex-manual-win`.
+
+2. Copiar a la memoria USB:
+
+   ```
+   Agrimpex-Manual-Portable-<versión>-x64.exe
+   ```
+
+3. En el equipo destino, doble clic. No requiere instalación ni permisos de administrador.
+
+4. Si SmartScreen muestra una advertencia (el binario no está firmado): *Más información* → *Ejecutar de todas formas*.
+
+> El `Setup` instala la app con accesos directos; el `Portable` es el que se lleva en USB. Ambos son para Windows 10/11 x64.
+
+#### 🔄 Actualizar la memoria tras cambios en la web
+
+```bash
+# Linux: regenera el AppImage en dist/
+npm run desktop:dist:local
+
+# Windows: regenerar en Windows o desde el workflow Desktop de GitHub Actions
+npm run desktop:dist:win
+```
+
+Después reemplaza el archivo antiguo de la memoria por el nuevo.
+
+### 🧪 Compilar Windows con GitHub Actions
+
+El `.exe` de Windows se puede generar sin tener Windows, usando el workflow **Desktop**:
+
+1. Subir los cambios: `git push origin main`.
+2. En GitHub: **Actions → Desktop → Run workflow**.
+3. Elegir `windows` en **Plataforma** y ejecutar.
+4. Descargar el artefacto **`agrimpex-manual-win`** y descomprimirlo.
+
+Dentro están `Agrimpex-Manual-Setup-<versión>-x64.exe`,
+`Agrimpex-Manual-Portable-<versión>-x64.exe` y `SHA256SUMS-win.txt`.
+
+Detalles completos del workflow (matriz, caché, checksums, releases y solución
+de problemas) en [DESKTOP.md](DESKTOP.md#integración-continua-github-actions).
+
 ---
 
 ## 📂 Estructura del Proyecto

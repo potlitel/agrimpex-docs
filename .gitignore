@@ -5,6 +5,8 @@ node_modules/
 # Production / Producción
 /build/
 /dist/
+# Copia estática local del build / Local static copy of the build
+/app/
 
 # Generated files / Archivos generados
 .docusaurus/
