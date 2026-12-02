@@ -21,6 +21,8 @@ import {createSearchIndex, getSnippet, searchSections} from './search.mjs';
 const INITIAL_GREETING =
   'Hola 👋 Soy el asistente del manual de Agrimpex. Puedo conversar brevemente y ayudarte a encontrar procedimientos, campos, acciones y conceptos. ¿En qué puedo ayudarte? También puedes elegir una sugerencia.';
 
+const PANEL_EXIT_FALLBACK_MS = 500;
+
 function getMessageCounter() {
   let counter = 0;
   return () => {
@@ -96,6 +98,7 @@ function Message({message, onSuggestion, onNavigate}) {
 
 export default function DocsAssistant() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [query, setQuery] = useState('');
   const [messages, setMessages] = useState([]);
   const [index, setIndex] = useState(null);
@@ -111,13 +114,18 @@ export default function DocsAssistant() {
   const greetedRef = useRef(false);
   const conversationRef = useRef(createConversationState());
   const replyTimerRef = useRef(null);
+  const exitTimerRef = useRef(null);
   const replyPendingRef = useRef(false);
   const nextMessageId = useMemo(getMessageCounter, []);
+  const panelMounted = open || closing;
 
   useEffect(
     () => () => {
       if (replyTimerRef.current) {
         window.clearTimeout(replyTimerRef.current);
+      }
+      if (exitTimerRef.current) {
+        window.clearTimeout(exitTimerRef.current);
       }
     },
     [],
@@ -164,16 +172,60 @@ export default function DocsAssistant() {
     };
   }, [index, open, sections]);
 
+  const finishClose = useCallback(() => {
+    if (exitTimerRef.current) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    setClosing(false);
+  }, []);
+
   const openAssistant = useCallback(() => {
     previousFocusRef.current = document.activeElement;
+    if (exitTimerRef.current) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    setClosing(false);
     setOpen(true);
   }, []);
 
   const closeAssistant = useCallback(() => {
+    if (!open && !closing) {
+      return;
+    }
+
     setOpen(false);
+    setClosing(true);
     setQuery('');
-    previousFocusRef.current?.focus?.();
-  }, []);
+    const focusTarget = previousFocusRef.current ?? bubbleRef.current;
+    focusTarget?.focus?.();
+  }, [closing, open]);
+
+  useEffect(() => {
+    if (!closing) {
+      return undefined;
+    }
+
+    exitTimerRef.current = window.setTimeout(
+      finishClose,
+      PANEL_EXIT_FALLBACK_MS,
+    );
+
+    return () => {
+      if (exitTimerRef.current) {
+        window.clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
+      }
+    };
+  }, [closing, finishClose]);
+
+  const onPanelAnimationEnd = (event) => {
+    if (event.target !== event.currentTarget || !closing) {
+      return;
+    }
+    finishClose();
+  };
 
   useEffect(() => {
     if (open) {
@@ -447,16 +499,23 @@ export default function DocsAssistant() {
 
   return (
     <div className="ag-assistant-root">
-      {open && (
+      {panelMounted && (
         <section
           id="ag-docs-assistant-panel"
-          className="ag-assistant-panel"
+          className={`ag-assistant-panel ${
+            open
+              ? 'ag-assistant-panel--open'
+              : 'ag-assistant-panel--closing'
+          }`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="ag-assistant-title"
+          aria-hidden={closing ? 'true' : undefined}
+          inert={closing ? true : undefined}
           tabIndex={-1}
           ref={panelRef}
-          onKeyDown={onPanelKeyDown}>
+          onKeyDown={onPanelKeyDown}
+          onAnimationEnd={onPanelAnimationEnd}>
           <header className="ag-assistant-header">
             <div className="ag-assistant-heading">
               <span className="ag-assistant-eyebrow">Asistente del manual</span>
@@ -547,8 +606,14 @@ export default function DocsAssistant() {
         aria-controls="ag-docs-assistant-panel"
         aria-label={open ? 'Cerrar asistente del manual' : 'Abrir asistente del manual'}
         onClick={open ? closeAssistant : openAssistant}>
-        <LucideIcon name={open ? 'X' : 'MessageCircle'} size={22} />
-        <span className="ag-assistant-bubble-label">
+        <span
+          className="ag-assistant-bubble-icon"
+          key={open ? 'close' : 'open'}>
+          <LucideIcon name={open ? 'X' : 'MessageCircle'} size={22} />
+        </span>
+        <span
+          className="ag-assistant-bubble-label"
+          key={open ? 'close-label' : 'open-label'}>
           {open ? 'Cerrar' : 'Asistente'}
         </span>
       </button>

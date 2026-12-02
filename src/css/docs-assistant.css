@@ -9,6 +9,11 @@
   align-items: flex-end;
   gap: 0.75rem;
   pointer-events: none;
+  --ag-assistant-open-duration: 320ms;
+  --ag-assistant-close-duration: 180ms;
+  --ag-assistant-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --ag-assistant-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  animation: ag-assistant-root-in 240ms ease-out;
 }
 
 .ag-assistant-root > * {
@@ -16,6 +21,7 @@
 }
 
 .ag-assistant-bubble {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -36,7 +42,16 @@
     transform var(--ag-transition, 200ms ease),
     box-shadow var(--ag-transition, 200ms ease),
     background-color var(--ag-transition, 200ms ease);
-  animation: ag-assistant-bubble-in 220ms ease-out;
+}
+
+.ag-assistant-bubble::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--ifm-color-primary-light, #2563eb);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .ag-assistant-bubble:hover {
@@ -50,11 +65,59 @@
 }
 
 .ag-assistant-bubble--open {
-  background: var(--ifm-color-emphasis-700, #4b5563);
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--ifm-color-primary-darkest, #1e40af);
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 58, 138, 0.3),
+    0 10px 24px rgba(15, 23, 42, 0.16);
+  animation: ag-assistant-bubble-pop 380ms var(--ag-assistant-spring);
+}
+
+.ag-assistant-bubble--open:hover {
+  background: rgba(30, 58, 138, 0.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 58, 138, 0.45),
+    0 14px 32px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme='dark'] .ag-assistant-bubble--open {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ifm-font-color-base, #f1f5f9);
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.4),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .ag-assistant-bubble--open:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(203, 213, 225, 0.55),
+    0 16px 34px rgba(0, 0, 0, 0.55);
+}
+
+.ag-assistant-bubble--open:focus-visible,
+[data-theme='dark'] .ag-assistant-bubble--open:focus-visible {
+  box-shadow: var(--ag-focus-ring, 0 0 0 3px rgba(59, 130, 246, 0.5));
+}
+
+.ag-assistant-bubble--open::after {
+  animation: ag-assistant-bubble-ring 620ms ease-out;
+}
+
+.ag-assistant-bubble-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: ag-assistant-icon-in 260ms var(--ag-assistant-spring) both;
 }
 
 .ag-assistant-bubble-label {
   line-height: 1;
+  animation: ag-assistant-label-in 220ms ease-out both;
+}
+
+[data-theme='dark'] .ag-assistant-bubble--open::after {
+  border-color: var(--ifm-color-primary-light, #93c5fd);
 }
 
 .ag-assistant-panel {
@@ -67,7 +130,32 @@
   border-radius: 18px;
   background-color: var(--ifm-background-surface-color, #ffffff);
   box-shadow: 0 24px 70px rgba(2, 6, 23, 0.32);
-  animation: ag-assistant-panel-in 200ms ease-out;
+  transform-origin: bottom right;
+}
+
+.ag-assistant-panel--open {
+  animation: ag-assistant-panel-open var(--ag-assistant-open-duration)
+    var(--ag-assistant-spring) both;
+}
+
+.ag-assistant-panel--closing {
+  pointer-events: none;
+  animation: ag-assistant-panel-close var(--ag-assistant-close-duration)
+    var(--ag-assistant-exit-ease) both;
+}
+
+.ag-assistant-panel--open .ag-assistant-header,
+.ag-assistant-panel--open .ag-assistant-messages,
+.ag-assistant-panel--open .ag-assistant-form {
+  animation: ag-assistant-content-in 260ms ease-out both;
+}
+
+.ag-assistant-panel--open .ag-assistant-messages {
+  animation-delay: 60ms;
+}
+
+.ag-assistant-panel--open .ag-assistant-form {
+  animation-delay: 120ms;
 }
 
 .ag-assistant-panel:focus {
@@ -147,6 +235,15 @@
 .ag-assistant-close:focus-visible {
   outline: none;
   box-shadow: var(--ag-focus-ring, 0 0 0 3px rgba(59, 130, 246, 0.5));
+}
+
+.ag-assistant-close svg {
+  transition: transform 200ms ease-in-out;
+}
+
+.ag-assistant-close:hover svg,
+.ag-assistant-close:focus-visible svg {
+  transform: rotate(90deg);
 }
 
 .ag-assistant-messages {
@@ -466,21 +563,95 @@
   box-shadow: var(--ag-focus-ring, 0 0 0 3px rgba(59, 130, 246, 0.5));
 }
 
-@keyframes ag-assistant-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes ag-assistant-bubble-in {
+@keyframes ag-assistant-root-in {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ag-assistant-panel-open {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 26px, 0) scale(0.86);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ag-assistant-panel-close {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(10px, 20px, 0) scale(0.9);
+  }
+}
+
+@keyframes ag-assistant-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ag-assistant-bubble-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.94);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ag-assistant-bubble-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes ag-assistant-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes ag-assistant-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -515,8 +686,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ag-assistant-panel,
-  .ag-assistant-bubble {
+  .ag-assistant-panel--open,
+  .ag-assistant-panel--closing {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .ag-assistant-panel--open .ag-assistant-header,
+  .ag-assistant-panel--open .ag-assistant-messages,
+  .ag-assistant-panel--open .ag-assistant-form,
+  .ag-assistant-root,
+  .ag-assistant-bubble--open,
+  .ag-assistant-bubble--open::after,
+  .ag-assistant-bubble-icon,
+  .ag-assistant-bubble-label {
     animation: none;
   }
 
@@ -525,5 +708,14 @@
   .ag-assistant-chip,
   .ag-assistant-send {
     transition: none;
+  }
+
+  .ag-assistant-close svg {
+    transition: none;
+  }
+
+  .ag-assistant-close:hover svg,
+  .ag-assistant-close:focus-visible svg {
+    transform: none;
   }
 }

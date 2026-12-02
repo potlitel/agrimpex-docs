@@ -291,6 +291,9 @@ del manual en lenguaje natural. Funciona con el índice local generado en el
 build, sin modelos de lenguaje, backend ni conexión a internet, tanto en el
 sitio web como en la app de escritorio.
 
+- El panel se abre y se cierra con una animación que nace y regresa a la
+  burbuja. Si el sistema tiene activada la preferencia de **movimiento
+  reducido**, la transición se reduce al mínimo y la interacción no cambia.
 - Escribe una consulta (por ejemplo, «cómo creo un usuario» o «desaduanaje») y
   pulsa `Enter`.
 - Al enviar un mensaje, aparece un indicador animado de escritura mientras el
