@@ -383,8 +383,28 @@
   position: absolute;
   right: 1rem;
   bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ifm-color-emphasis-600, #64748b);
+  opacity: 0.85;
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.categoryCard:hover .categoryArrow,
+.categoryCard:focus-visible .categoryArrow {
   color: var(--ifm-color-primary);
-  font-size: 1.1rem;
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+:global([data-theme='dark']) .categoryArrow {
+  color: var(--ifm-color-emphasis-500, #94a3b8);
+}
+
+:global([data-theme='dark']) .categoryCard:hover .categoryArrow,
+:global([data-theme='dark']) .categoryCard:focus-visible .categoryArrow {
+  color: var(--ifm-color-primary);
 }
 
 /* Pasos */

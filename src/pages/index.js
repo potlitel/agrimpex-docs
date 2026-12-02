@@ -210,7 +210,7 @@ function CategoryCard({label, icon, to, description}) {
       <span className={styles.categoryTitle}>{label}</span>
       <span className={styles.categoryText}>{description}</span>
       <span className={styles.categoryArrow} aria-hidden="true">
-        →
+        <LucideIcon name="ArrowRight" size={16} />
       </span>
     </Link>
   );
