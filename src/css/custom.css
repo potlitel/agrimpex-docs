@@ -342,13 +342,21 @@ html.ag-reveal-ready .theme-doc-markdown > :is(h2, h3, h4, p, ul, ol, table, blo
   border-radius: 6px;
   margin: 2px 8px;
   padding: 8px 12px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   position: relative;
 }
 
 .menu__link:hover {
-  background-color: rgba(30, 58, 138, 0.08);
+  background-color: var(--ifm-color-emphasis-100);
   color: #1e3a8a;
+}
+
+/* El contenedor colapsable no pinta fondo propio: evita el doble hover */
+.menu__list-item-collapsible,
+.menu__list-item-collapsible:hover,
+.menu__list-item-collapsible--active {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Ítem activo del sidebar */
@@ -358,23 +366,16 @@ html.ag-reveal-ready .theme-doc-markdown > :is(h2, h3, h4, p, ul, ol, table, blo
   font-weight: 600;
 }
 
-/* La barra lateral solo aplica a enlaces, no a categorías con icono */
+/* El activo conserva su fondo al pasar el mouse */
+.menu__link--active:hover {
+  background-color: rgba(30, 58, 138, 0.16);
+  color: #1e3a8a;
+}
+
+/* Borde de acento único en el estado activo */
 .menu__link--active:not(.menu__link--sublist) {
   border-left: 3px solid #1e3a8a;
   padding-left: 9px;
-}
-
-/* Indicador visual activo */
-.menu__link--active:not(.menu__link--sublist)::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 24px;
-  background-color: #1e3a8a;
-  border-radius: 0 4px 4px 0;
 }
 
 /* Categorías del sidebar */
@@ -394,7 +395,7 @@ html.ag-reveal-ready .theme-doc-markdown > :is(h2, h3, h4, p, ul, ol, table, blo
 }
 
 [data-theme='dark'] .menu__link:hover {
-  background-color: rgba(96, 165, 250, 0.15);
+  background-color: var(--ifm-color-emphasis-100);
   color: #60a5fa;
 }
 
@@ -403,12 +404,13 @@ html.ag-reveal-ready .theme-doc-markdown > :is(h2, h3, h4, p, ul, ol, table, blo
   color: #f8fafc;
 }
 
-[data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
-  border-left-color: #60a5fa;
+[data-theme='dark'] .menu__link--active:hover {
+  background-color: rgba(30, 58, 138, 0.5);
+  color: #f8fafc;
 }
 
-[data-theme='dark'] .menu__link--active:not(.menu__link--sublist)::before {
-  background-color: #60a5fa;
+[data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
+  border-left-color: #60a5fa;
 }
 
 [data-theme='dark'] .menu__link--sublist {
@@ -571,18 +573,21 @@ a:hover {
   width: 100%;
   max-width: 100%;
   margin: 1.25rem 0;
-  overflow-x: auto;
+  overflow: hidden;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background-color: #ffffff;
-  -webkit-overflow-scrolling: touch;
 }
 
 .theme-doc-markdown .table-wrapper table {
-  min-width: 480px;
+  display: table !important;
+  width: 100% !important;
+  min-width: 100%;
   margin: 0;
   border: 0;
   border-radius: 0;
+  table-layout: auto;
+  overflow: visible !important;
 }
 
 .theme-doc-markdown table caption {
@@ -609,6 +614,10 @@ a:hover {
   padding: 12px 14px;
   border-bottom: 1px solid #e2e8f0;
   vertical-align: top;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  word-break: break-word;
 }
 
 .theme-doc-markdown tbody tr:last-child td {
@@ -621,11 +630,6 @@ a:hover {
 
 .theme-doc-markdown tbody tr:hover {
   background-color: #eef2ff;
-}
-
-/* Tablas responsivas */
-.theme-doc-markdown .table-wrapper {
-  scrollbar-width: thin;
 }
 
 /* Tablas - Modo Oscuro */

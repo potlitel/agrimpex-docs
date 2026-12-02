@@ -64,6 +64,14 @@
   padding: 0.5rem 0.25rem 1rem;
 }
 
+/* Evita el doble fondo: solo el enlace pinta hover/activo */
+.ag-sidebar-category > .menu__list-item-collapsible,
+.ag-sidebar-category > .menu__list-item-collapsible:hover,
+.ag-sidebar-category > .menu__list-item-collapsible--active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 /* Categoría de nivel 1 */
 .ag-sidebar-category > .menu__list-item-collapsible > .menu__link--sublist {
   display: flex !important;
@@ -77,12 +85,13 @@
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
-  transition: background-color 200ms ease, color 200ms ease, padding-left 200ms ease !important;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease !important;
 }
 
 .ag-sidebar-category > .menu__list-item-collapsible > .menu__link--sublist:hover {
-  background-color: var(--ag-surface-hover) !important;
+  background-color: var(--ifm-color-emphasis-100) !important;
   color: var(--ifm-color-primary) !important;
+  box-shadow: none !important;
 }
 
 /* Icono SVG enmascarado (sin dependencias externas) */
@@ -141,8 +150,9 @@
 }
 
 .theme-doc-sidebar-item-link-level-2 > .menu__link:hover {
-  background-color: var(--ag-surface-hover) !important;
+  background-color: var(--ifm-color-emphasis-100) !important;
   color: var(--ifm-color-primary) !important;
+  box-shadow: none !important;
 }
 
 /* Estado activo */
@@ -151,6 +161,11 @@
   background-color: var(--ag-surface-active) !important;
   color: var(--ifm-color-primary) !important;
   padding-left: calc(0.75rem - 3px) !important;
+}
+
+.ag-sidebar-category > .menu__list-item-collapsible > .menu__link--active:hover {
+  background-color: var(--ag-surface-active) !important;
+  color: var(--ifm-color-primary) !important;
 }
 
 /* Modo oscuro */
