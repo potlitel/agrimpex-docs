@@ -739,20 +739,29 @@ a:hover {
   transition: all 0.2s ease-in-out;
 }
 
-/* Contraste reforzado de tablas y código */
-.theme-doc-markdown .table-wrapper {
+/* ===========================================
+   CONTENIDO DEL MANUAL (MARKDOWN)
+   =========================================== */
+
+/* Tablas: ancho completo, esquinas redondeadas y cabecera destacada */
+:is(.theme-doc-markdown, .markdown) .table-wrapper {
   width: 100%;
   max-width: 100%;
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   overflow: hidden;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: var(--ifm-background-surface-color, #ffffff);
 }
 
-.theme-doc-markdown .table-wrapper table {
-  display: table !important;
+:is(.theme-doc-markdown, .markdown) table {
   width: 100% !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+:is(.theme-doc-markdown, .markdown) .table-wrapper table {
+  display: table !important;
   min-width: 100%;
   margin: 0;
   border: 0;
@@ -761,90 +770,90 @@ a:hover {
   overflow: visible !important;
 }
 
-.theme-doc-markdown table caption {
+:is(.theme-doc-markdown, .markdown) table caption {
   caption-side: top;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid #e2e8f0;
   background-color: #f1f5f9;
-  color: #1e3a8a;
-  font-weight: 600;
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 700;
   text-align: left;
 }
 
-.theme-doc-markdown thead th {
-  padding: 12px 14px;
-  border-bottom: 2px solid #93c5fd;
+:is(.theme-doc-markdown, .markdown) thead th {
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--ifm-color-primary-lightest);
   background-color: #e8eefc;
-  color: #1e3a8a;
+  color: var(--ifm-color-primary-darkest);
   font-weight: 700;
   text-align: left;
   white-space: nowrap;
 }
 
-.theme-doc-markdown tbody td {
-  padding: 12px 14px;
+:is(.theme-doc-markdown, .markdown) tbody td {
+  padding: 12px 16px;
   border-bottom: 1px solid #e2e8f0;
   vertical-align: top;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
-.theme-doc-markdown tbody tr:last-child td {
+:is(.theme-doc-markdown, .markdown) tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.theme-doc-markdown tbody tr:nth-child(odd) {
+:is(.theme-doc-markdown, .markdown) tbody tr:nth-child(odd) {
   background-color: #f8fafc;
 }
 
-.theme-doc-markdown tbody tr:hover {
+:is(.theme-doc-markdown, .markdown) tbody tr:hover {
   background-color: #eef2ff;
 }
 
 /* Tablas - Modo Oscuro */
-[data-theme='dark'] .theme-doc-markdown .table-wrapper {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) .table-wrapper {
   border-color: #334155;
   background-color: #0f172a;
 }
 
-[data-theme='dark'] .theme-doc-markdown table caption {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) table caption {
   border-bottom-color: #334155;
   background-color: #1e293b;
-  color: #bfdbfe;
+  color: var(--ifm-color-primary-lighter);
 }
 
-[data-theme='dark'] .theme-doc-markdown thead th {
-  border-bottom-color: #3b82f6;
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) thead th {
+  border-bottom-color: var(--ifm-color-primary);
   background-color: #1e3a5f;
-  color: #bfdbfe;
+  color: var(--ifm-color-primary-lighter);
 }
 
-[data-theme='dark'] .theme-doc-markdown tbody td {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) tbody td {
   border-bottom-color: #334155;
 }
 
-[data-theme='dark'] .theme-doc-markdown tbody tr:nth-child(odd) {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) tbody tr:nth-child(odd) {
   background-color: #1e293b;
 }
 
-[data-theme='dark'] .theme-doc-markdown tbody tr:hover {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) tbody tr:hover {
   background-color: #1e3a5f;
 }
 
-/* Tipografía legible y fluida para el contenido del manual */
-.theme-doc-markdown {
-  line-height: 1.7;
+/* Tipografía legible y fluida del manual */
+:is(.theme-doc-markdown, .markdown) {
   font-size: 1rem;
-}
-
-.theme-doc-markdown p,
-.theme-doc-markdown li {
   line-height: 1.7;
 }
 
-.theme-doc-markdown p {
+:is(.theme-doc-markdown, .markdown) p,
+:is(.theme-doc-markdown, .markdown) li {
+  line-height: 1.7;
+}
+
+:is(.theme-doc-markdown, .markdown) p {
   max-width: none;
   text-align: justify;
   text-justify: inter-word;
@@ -852,69 +861,126 @@ a:hover {
   text-wrap: pretty;
 }
 
-/* Imágenes del contenido: ancho completo, proporcional y redondeadas */
-.theme-doc-markdown img {
+/* Capturas: ancho completo, redondeadas y con sombra sutil */
+:is(.theme-doc-markdown, .markdown) img {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
   margin: 1.5rem auto !important;
+  border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 8px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) img {
+  border-color: #334155;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 /* El párrafo que contiene una captura ocupa todo el ancho disponible */
-.theme-doc-markdown p:has(> img),
-.theme-doc-markdown p:has(> a > img) {
+:is(.theme-doc-markdown, .markdown) p:has(> img),
+:is(.theme-doc-markdown, .markdown) p:has(> a > img) {
   max-width: none;
   text-align: center;
 }
 
 @media (max-width: 600px) {
-  .theme-doc-markdown p {
+  :is(.theme-doc-markdown, .markdown) p {
+    text-align: left;
+  }
+
+  :is(.theme-doc-markdown, .markdown) .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :is(.theme-doc-markdown, .markdown) .table-wrapper table {
+    min-width: 560px;
+  }
+
+  :is(.theme-doc-markdown, .markdown) tbody td {
     text-align: left;
   }
 }
 
-.theme-doc-markdown h1,
-.theme-doc-markdown h2,
-.theme-doc-markdown h3,
-.theme-doc-markdown h4,
-.theme-doc-markdown h5,
-.theme-doc-markdown h6 {
+/* Encabezados del manual alineados con el tema */
+:is(.theme-doc-markdown, .markdown) h1,
+:is(.theme-doc-markdown, .markdown) h2,
+:is(.theme-doc-markdown, .markdown) h3,
+:is(.theme-doc-markdown, .markdown) h4,
+:is(.theme-doc-markdown, .markdown) h5,
+:is(.theme-doc-markdown, .markdown) h6 {
   text-wrap: balance;
 }
 
-.theme-doc-markdown h1 {
+:is(.theme-doc-markdown, .markdown) h1 {
+  color: var(--ifm-color-primary-darkest);
   font-size: clamp(2rem, 1rem + 5vw, 4rem);
 }
 
-.theme-doc-markdown h2 {
+:is(.theme-doc-markdown, .markdown) h2 {
+  color: var(--ifm-color-primary-darker);
   font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
 }
 
-.theme-doc-markdown :not(pre) > code {
+:is(.theme-doc-markdown, .markdown) h3 {
+  color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) h1 {
+  color: var(--ifm-font-color-base);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) h2 {
+  color: var(--ifm-color-primary-lighter);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) h3 {
+  color: var(--ifm-color-primary);
+}
+
+/* Enlaces del manual */
+:is(.theme-doc-markdown, .markdown) a {
+  color: var(--ifm-color-primary);
+  text-underline-offset: 2px;
+}
+
+:is(.theme-doc-markdown, .markdown) a:hover {
+  color: var(--ifm-color-primary-dark);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) a {
+  color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) a:hover {
+  color: var(--ifm-color-primary-light);
+}
+
+/* Código en línea y bloques */
+:is(.theme-doc-markdown, .markdown) :not(pre) > code {
   padding: 0.1rem 0.3rem;
   border: 1px solid #c7d2fe;
   border-radius: 4px;
   background-color: #eef2ff;
-  color: #1e3a8a;
+  color: var(--ifm-color-primary-darkest);
 }
 
-[data-theme='dark'] .theme-doc-markdown :not(pre) > code {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) :not(pre) > code {
   border-color: #334155;
   background-color: #1e293b;
-  color: #93c5fd;
+  color: var(--ifm-color-primary-light);
 }
 
-.theme-doc-markdown pre,
-.theme-doc-markdown .theme-code-block {
+:is(.theme-doc-markdown, .markdown) pre,
+:is(.theme-doc-markdown, .markdown) .theme-code-block {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
 }
 
-[data-theme='dark'] .theme-doc-markdown pre,
-[data-theme='dark'] .theme-doc-markdown .theme-code-block {
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) pre,
+[data-theme='dark'] :is(.theme-doc-markdown, .markdown) .theme-code-block {
   border-color: #334155;
 }
 
