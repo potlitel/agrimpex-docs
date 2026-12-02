@@ -51,15 +51,21 @@ npm install
 ## 🚀 Desarrollo Local
 
 ```bash
-# 🏃 Iniciar servidor de desarrollo
-yarn start
-# o
-npm run start
+# 🏃 Iniciar servidor de desarrollo web
+npm run start:web
 ```
 
 Este comando inicia un servidor de desarrollo local y abre automaticamente tu navegador 🌐. La mayoría de los cambios se reflejan en tiempo real sin necesidad de reiniciar el servidor.
 
-> � **Nota:** El servidor estará disponible en `http://localhost:3000`
+> 📝 **Nota:** El servidor estará disponible en `http://localhost:3000`
+
+Para la ventana de escritorio, con el servidor web anterior en ejecución:
+
+```bash
+npm run desktop:dev
+```
+
+Ver [DESKTOP.md](DESKTOP.md) para generar instaladores y distribuirlos.
 
 ---
 
@@ -104,6 +110,55 @@ Este comando construye el sitio web y lo envía a la rama `gh-pages` 📤, listo
 
 ---
 
+## 🖥️ Versión de Escritorio
+
+El manual también se distribuye como aplicación de escritorio (Electron) que
+funciona sin conexión y sin servidor externo:
+
+```bash
+npm run desktop:pack   # carpeta ejecutable en dist/ (prueba rápida)
+npm run desktop:dist   # instaladores de la plataforma actual
+```
+
+Instrucciones completas (Windows, Linux, macOS, firma y CI) en
+[DESKTOP.md](DESKTOP.md).
+
+### 🔁 Regenerar la app tras cambios en la web
+
+La app **no lee los archivos fuente**: incluye una copia del sitio compilado.
+Cada vez que cambien `docs/`, `src/`, `static/`, `sidebars.js` o
+`docusaurus.config.js` hay que volver a compilar y empaquetar:
+
+```bash
+# 1. Verificar los cambios en el navegador (opcional)
+npm run start:web
+
+# 2. Generar el paquete actualizado
+npm run desktop:pack   # prueba rápida -> dist/<plataforma>-unpacked/
+npm run desktop:dist   # instaladores finales -> dist/
+```
+
+> Los scripts `desktop:*` ya ejecutan `docusaurus build` antes de empaquetar.
+> Si quieres validar solo el sitio, usa `npm run desktop:build`.
+
+**Antes de distribuir una nueva versión:**
+
+```bash
+# Subir la versión para no sobrescribir el instalador anterior
+npm version patch --no-git-tag-version
+
+# Si cambió el logo, reemplazar también los iconos
+# electron/assets/icon.png (1024x1024) y electron/assets/icon.ico
+```
+
+- `build/` y `dist/` son salidas generadas y están en `.gitignore`; no se suben al repositorio.
+- Si el paquete sale incompleto o con caché vieja: `npm run clear && rm -rf build dist` y repetir.
+- Si la descarga de Electron falla o es lenta: `npm run desktop:pack:local` o `npm run desktop:dist:local`.
+- Para Windows/macOS, generar los instaladores en ese sistema o ejecutar el workflow **Desktop** de GitHub Actions (manual o tag `v*`) y descargar los artefactos.
+- Verificar el paquete abriéndolo desde `dist/` y comprobando una página, la búsqueda y el botón «Volver al sistema».
+
+---
+
 ## 📂 Estructura del Proyecto
 
 ```
@@ -118,6 +173,7 @@ agrimpex-docs/
 │   ├── 📊 css/               # Estilos personalizados
 │   └── 🧩 components/        # Componentes React
 ├── 🖼️ static/                # Activos estáticos (imágenes, favicon)
+├── 🖥️ electron/              # App de escritorio (main, servidor estático, iconos)
 ├── ⚙️ scripts/                # Utilidades y scripts
 ├── 📝 docusaurus.config.js   # Configuración de Docusaurus
 └── 📑 sidebars.js            # Configuración de navegación
